@@ -1,0 +1,296 @@
+openapi: 3.1.0
+info:
+  title: QA portal target adapter
+  version: "1"
+  description: |
+    The read-only endpoint that a target application exposes on each test
+    environment for the QA portal. File 11 of the specification defines the
+    rules. This file gives the shapes.
+
+    Every route:
+    - answers 404 with no body when the digest setting of the adapter is empty or absent;
+    - answers 401 with no body without a valid bearer token;
+    - refuses a request that came through the public gateway;
+    - reads only tenants with a live row in the test registry, and users of those tenants;
+    - writes nothing;
+    - returns no password, token, key or hash.
+servers:
+  - url: http://{private-address}:{port}
+    description: The API host of one environment, on its private address.
+    variables:
+      private-address:
+        default: 10.0.0.10
+      port:
+        default: "8080"
+security:
+  - adapterToken: []
+paths:
+  /qa/v1/ping:
+    get:
+      summary: Prove the token and the path.
+      operationId: ping
+      responses:
+        "200":
+          description: The adapter answers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, environment]
+                properties:
+                  ok:
+                    type: boolean
+                    const: true
+                  environment:
+                    type: string
+                    description: The key of the environment in the target profile.
+                    examples: [development]
+        "401": {$ref: "#/components/responses/Unauthorised"}
+        "404": {$ref: "#/components/responses/NotHere"}
+  /qa/v1/tenants:
+    get:
+      summary: Find test tenants by their name, or by the name or mail address of their owner.
+      operationId: findTenants
+      parameters:
+        - $ref: "#/components/parameters/Q"
+      responses:
+        "200":
+          description: At most 20 tenants, the newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenants]
+                properties:
+                  tenants:
+                    type: array
+                    maxItems: 20
+                    items: {$ref: "#/components/schemas/Tenant"}
+        "400": {$ref: "#/components/responses/BadParameter"}
+        "401": {$ref: "#/components/responses/Unauthorised"}
+        "404": {$ref: "#/components/responses/NotHere"}
+  /qa/v1/users:
+    get:
+      summary: Find users of test tenants by mail address or name.
+      description: A person in several test tenants is one row for each tenant.
+      operationId: findUsers
+      parameters:
+        - $ref: "#/components/parameters/Q"
+        - $ref: "#/components/parameters/TenantFilter"
+        - name: role
+          in: query
+          required: false
+          description: A role key of the target profile.
+          schema:
+            type: string
+            examples: [member]
+      responses:
+        "200":
+          description: At most 20 users, the newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [users]
+                properties:
+                  users:
+                    type: array
+                    maxItems: 20
+                    items: {$ref: "#/components/schemas/User"}
+        "400": {$ref: "#/components/responses/BadParameter"}
+        "401": {$ref: "#/components/responses/Unauthorised"}
+        "404": {$ref: "#/components/responses/NotHereOrUnknownTenant"}
+  /qa/v1/objects:
+    get:
+      summary: Find objects of one kind by words of their text.
+      description: |
+        Designed, not built in the reference for every kind. The adapter reads
+        the text through the same function the target uses to show the object.
+      operationId: findObjects
+      parameters:
+        - name: kind
+          in: query
+          required: true
+          description: An object kind of the target profile.
+          schema:
+            type: string
+            examples: [note]
+        - $ref: "#/components/parameters/Q"
+        - $ref: "#/components/parameters/TenantFilter"
+        - name: user
+          in: query
+          required: false
+          description: The identifier of a user of a test tenant.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: At most 20 objects, the newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [objects]
+                properties:
+                  objects:
+                    type: array
+                    maxItems: 20
+                    items: {$ref: "#/components/schemas/Object"}
+        "400": {$ref: "#/components/responses/BadParameter"}
+        "401": {$ref: "#/components/responses/Unauthorised"}
+        "404": {$ref: "#/components/responses/NotHereOrUnknownTenant"}
+  /qa/v1/flags:
+    get:
+      summary: Read every feature flag with its setting, and with a tenant its state there.
+      operationId: readFlags
+      parameters:
+        - $ref: "#/components/parameters/TenantFilter"
+      responses:
+        "200":
+          description: Every flag, each key once.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenant, flags]
+                properties:
+                  tenant:
+                    description: Echoes the parameter, or null without one. The portal refuses an answer whose echo differs.
+                    type: [string, "null"]
+                  flags:
+                    type: array
+                    items: {$ref: "#/components/schemas/Flag"}
+        "401": {$ref: "#/components/responses/Unauthorised"}
+        "404": {$ref: "#/components/responses/NotHereOrUnknownTenant"}
+components:
+  securitySchemes:
+    adapterToken:
+      type: http
+      scheme: bearer
+      description: |
+        At least 32 random bytes, one token for each environment. The target
+        keeps only its SHA-256 digest and compares in constant time.
+  parameters:
+    Q:
+      name: q
+      in: query
+      required: true
+      description: Words to find. The adapter escapes the wildcard characters of its database.
+      schema:
+        type: string
+        minLength: 2
+        maxLength: 100
+    TenantFilter:
+      name: tenant
+      in: query
+      required: false
+      description: The identifier of a test tenant.
+      schema:
+        type: string
+  responses:
+    Unauthorised:
+      description: No token, or a wrong token. No body.
+    NotHere:
+      description: The adapter or the route does not exist on this environment. No body.
+    NotHereOrUnknownTenant:
+      description: |
+        With the body below, the tenant is not a test tenant. Without it, the
+        adapter or the route does not exist on this environment.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: string
+                const: unknown_tenant
+    BadParameter:
+      description: A parameter is missing, too short, too long or unknown.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error, message]
+            properties:
+              error:
+                type: string
+                examples: [q_too_short]
+              message:
+                type: string
+                description: One plain sentence, which the portal shows.
+                examples: ["Type at least 2 characters."]
+  schemas:
+    TenantRef:
+      type: object
+      required: [id, name]
+      properties:
+        id: {type: string}
+        name: {type: string}
+    UserRef:
+      type: object
+      required: [id, name]
+      properties:
+        id: {type: string}
+        name: {type: string}
+    Tenant:
+      type: object
+      required: [id, name, created_at]
+      properties:
+        id: {type: string, examples: ["2041"]}
+        name: {type: string, examples: [Rao Notes Test]}
+        owner:
+          type: [object, "null"]
+          properties:
+            name: {type: string}
+            email: {type: string}
+        created_at: {type: string, format: date-time}
+    User:
+      type: object
+      required: [id, name, email, role, tenant]
+      properties:
+        id: {type: string, examples: ["902"]}
+        name: {type: string}
+        email: {type: string}
+        role:
+          type: string
+          description: A role key of the target profile.
+        tenant: {$ref: "#/components/schemas/TenantRef"}
+    Object:
+      type: object
+      required: [id, kind, title, tenant, updated_at]
+      properties:
+        id: {type: string}
+        kind: {type: string, examples: [note]}
+        title: {type: string}
+        excerpt:
+          type: string
+          maxLength: 200
+        state: {type: string}
+        tenant: {$ref: "#/components/schemas/TenantRef"}
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/UserRef"
+            - type: "null"
+        updated_at: {type: string, format: date-time}
+    Flag:
+      type: object
+      required: [key, availability, platform, state]
+      properties:
+        key:
+          type: string
+          maxLength: 100
+        availability:
+          type: string
+          description: A flag availability value of the target profile.
+          examples: [default_on]
+        default_from:
+          type: [string, "null"]
+          format: date-time
+          description: For an availability that holds for tenants created from a date, that date.
+        platform:
+          type: boolean
+          description: True for a platform flag, whose state the portal derives from the availability.
+        state:
+          description: on or off for a tenant flag when a tenant is given, and null otherwise.
+          enum: ["on", "off", null]

@@ -1,0 +1,27 @@
+# Decision log
+
+These are the owner's decisions, one row per decision, as DEL-010 of [the delivery plan](spec/18-delivery-plan.md) asks. Rows are never deleted: a decision that is reversed gets a new row that names the one it replaces. The rows before 2026-12-13 summarise decisions made in working sessions; they are not quoted.
+
+The open points of the books are in [books/wave-1-draft-notes.md](books/wave-1-draft-notes.md).
+
+| No. | Date | Decision |
+|---|---|---|
+| 1 | 2026-12-06 | Build the portal new from the specification. Don't fork the reference code. It is coupled tightly to TQPro's environments and stack. |
+| 2 | 2026-12-06 | There is no split between internal and external members. |
+| 3 | 2026-12-06 | The structured test books replace `doc/features/*/test-cases.md` and `uat-test-cases.md` in TQPro, which become deprecated. |
+| 4 | 2026-12-06 | Production is hosted on AWS (`ap-south-1`) in the TQPro test-plant VPC, with no path to TQPro production. It reaches the lab over Tailscale. |
+| 5 | 2026-12-06 | The portal has its own front end and sign-in, and does not depend on the TQPro API server to run. |
+| 6 | 2026-12-06 | Agent sweeps and automated runners run on the lab only. The agent is OpenCode with DeepSeek or Kimi. Bot runs count toward the lab gate only. |
+| 7 | 2026-12-06 | Release cycle: develop and run the automated tests on the lab, then deploy to AWS testing for manual testing. Each fix is retested on the lab first. |
+| 8 | 2026-12-06 | The portal is developed and tested on the lab. AWS has only a production installation. |
+| 9 | 2026-12-06 | Each step records the build it passed or failed on. The environment reports its build through `build-info.json` and `system/build`. Two components are tracked: the API and `tqweb-adm`. |
+| 10 | 2026-12-06 | A new import moves cases and steps that haven't been run to the latest version automatically. |
+| 11 | 2026-12-06 | The language is Python with FastAPI. |
+| 12 | 2026-12-06 | The name is QAPro, at `qapro.perunapps.com`. Its Keycloak is at `qa-auth.perunapps.com` and runs as a container on the portal box. Realm and client are `qapro`. The lab portal uses the realm `qapro` on `auth.vanevski.net`. |
+| 13 | 2026-12-06 | QA tenants use the prefix `tqa-`. The YouTrack projects are `TQA` (production) and `TQAT` (lab). |
+| 14 | 2026-12-06 | The database host is `pgdb01.dev` (PostgreSQL 16), and the lab uses PostgreSQL 16 too. Deployment is by SSH from the test-plant TeamCity agent. |
+| 15 | 2026-12-06 | The order of the books: inbound groups (pilot), then outbound groups, then the other features. Go-live needs only the groups books. |
+| 16 | 2026-12-07 | A `manager` manages groups like an agent. Any agent may edit any group. `finance` has no groups access for now. |
+| 17 | 2026-12-12 | A MUST requirement that the code doesn't implement gets a case that is expected to fail. It is not dropped. |
+| 18 | 2026-12-13 | The order of the setup: finish wave 1, build the lab portal, run wave 1 on it, then write the other waves. Wave 1 gets a dry run against the lab before the first portal run. |
+| 19 | 2026-12-13 | The repository is named `qapro`. It holds the portal's code, its documents and the books, in place of the separate `tqpro-qa` repository decided on 2026-12-06. |

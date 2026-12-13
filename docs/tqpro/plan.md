@@ -1,0 +1,180 @@
+# QAPro: development plan
+
+Status: 2026-12-06. Read this with [target-profile](target-profile.md), which gives the values, and [spec-changes](spec-changes.md), which gives the rules. The slice numbers are those of [18-delivery-plan](../spec/18-delivery-plan.md), as changed in spec-changes, section 13.
+
+## 1. Shape
+
+```
+Preparation ─┬─ Phase 0: books (library/), in three waves ┐
+             ├─ Phase 1: portal on the lab (slices 1–10R) ──┼─ Slice 11: AWS production ─ Go-live ─ Phase 2
+             └─ TQPro changes (T1–T7) ───────────────────────┘
+```
+
+The books and the portal are built side by side. They meet first at slice 2 (import), which uses the pilot books of Phase 0, wave 1.
+
+Each dependency carries a tag:
+
+| Tag | Meaning |
+|---|---|
+| **[INFRA]** | AWS, network, DNS or database work |
+| **[LAB]** | Proxmox or lab hosts |
+| **[YT]** | YouTrack setup |
+| **[TQPro]** | A change in the TQPro repository |
+| **[OWNER]** | A decision or review by the owner |
+| **[EXT]** | Work outside this project |
+
+## 2. Preparation (delivery steps A–E)
+
+| Step | What | Depends on |
+|---|---|---|
+| A | The target profile and the list of spec changes | Done |
+| B | The repository `qapro`, with branches `dev` and `main`. It holds the portal's code, its documents and the books (decided 2026-12-13, in place of a separate `tqpro-qa`). | Done locally on 2026-12-13. **[OWNER]**: the GitHub repository and the first push. |
+| C | The YouTrack projects `TQA` and `TQAT`, a service account for each, and a test ticket in each that proves every field | **[YT]** |
+| D | The lab VM on `pmx03`, with PostgreSQL 16 (PGDG), MinIO and Mailpit, and the realm `qapro` on `auth.vanevski.net` | **[LAB]**: the owner builds the VM. **[TQPro]**: T4 reserves `qapro` before the realm is created. |
+| E | Static mockups of the main pages, in the look of `tqweb-adm` | **[OWNER]**: the owner reviews them before coding starts |
+
+🏁 **M1: foundations ready.** The repositories, the YouTrack projects, the lab VM and the realm exist.
+
+## 3. Phase 0: the books (`library/`)
+
+Phase 0 runs in three waves. Inbound groups is the pilot. It proves the format, the catalogue and the way books are written before the work is scaled up.
+
+Unlike the old test-case documents, groups has no test cases to convert. Its books are **written** from the feature documents and checked against the pages of `tqweb-adm`. Each case cites its requirement or use case as source evidence.
+
+### 3.1 The slices of each wave
+
+Each wave runs the slices of the specification for its own scope:
+
+| Slice | What |
+|---|---|
+| 0.1 | The catalogue entries of the wave: test objects, shared procedures and test accounts. Wave 1 also creates the three catalogue files and the conventions book. |
+| 0.2 | The checker script. Built in wave 1 only, then reused. |
+| 0.3 | Tag every case with its test objects, priority and uses. Agents propose the tags on a review sheet, and the test lead reviews the sheet. |
+| 0.4 | Placeholders and the Test data tables. Test accounts use `tqa-` tenants, with a value for each environment. |
+| 0.5 | Copy the books to the books location. In wave 1 this is the copy script to the lab's MinIO. The TeamCity build that copies to S3 is set up before slice 11. |
+
+Cases that only call the API go to `api-suite/` in each wave and do not become books.
+
+### 3.2 Wave 1: inbound groups (pilot)
+
+| Item | Value |
+|---|---|
+| Sources | `doc/features/groups/requirements.md` (46 requirements: GRP, PAX, ACC, ROOM, ACT, TXP, CAL, QTE, FIN, VAL, UX) and `doc/features/groups/implementation.md` |
+| Pages under test | `groups-list`, `groups-summary`, `groups-passengers`, `groups-accommodation`, `groups-rooming`, `groups-activities`, `groups-transport` and `quote`. `groups-calendar` is postponed in TQPro and gets no cases until it is finished. `groupman` and `groupman2` are legacy pages (`implementation.md`, section 11.1) and get no cases. |
+| Test data | A `tqa-` tenant on the lab with master data: partner agencies, hotels and activities. A shared procedure sets it up. |
+| Draft | The catalogue files, the conventions book (`groups/TB-01`), TB-10 to TB-16 and TB-18 of wave 1 are drafted: wave 1 is complete as a draft in `library/`, with open points in `docs/books/wave-1-draft-notes.md`. |
+| Exit of the pilot | The checker passes and the test lead has reviewed the books. One person runs the books on the lab (on paper or from the markdown) and one agent sweep runs the same cases. The lessons go into the conventions book before wave 2 starts. |
+| Depends on | **[LAB]**: a `tqa-` tenant provisioned on the lab multi-tenant setup, with DNS and a certificate for its host. **[OWNER]**: review of the tag sheet and of the pilot's results. |
+
+🏁 **M2a: pilot books ready** (inbound groups). This unblocks:
+- portal slice 2 with real books;
+- the first agent sweep on the lab, with results written as files (AUT-008);
+- the automated API suite for inbound groups.
+
+### 3.3 Wave 2: outbound groups
+
+| Item | Value |
+|---|---|
+| Sources | `doc/features/groups/outbound-use-cases.md` (41 use cases) and `doc/features/groups/outbound-plan.md` |
+| Pages under test | `outbound-groups-list`, `-summary`, `-itinerary`, `-passengers`, `-accommodation`, `-rooming`, `-activities`, `-transport`, `-flights`, `-pricing`, `-expenses`, `-sales` and `-invoicing` |
+| Note | Outbound shares code with inbound (`groups-core.js`, `TrippaxEntity`), and `outbound-plan.md` asks that every inbound page be tested again after outbound changes. Test objects are tagged so that a run for an outbound change also pulls in the inbound cases of the shared parts. |
+| Depends on | M2a and the conventions settled by the pilot. Visa and invoicing steps touch the CRM (the `crm` capability). |
+
+🏁 **M2b: groups books complete.** This is enough for go-live. The first real AWS testing run can cover groups only.
+
+### 3.4 Wave 3: the other features
+
+| Order | Features | How |
+|---|---|---|
+| 3a | Booking, trip maker and cruise | Converted from the six old documents: `booking/test-cases.md`, `tripmaker/test-cases.md`, `cruise/test-cases.md`, `cruise/uat-test-cases.md` and the two `uat-testbook.xlsx`. Each old document gets its deprecation notice (T5) when its books are merged. |
+| 3b | Hotel, flight search, activities, visa, offline tickets, ticketing, trip offers, marketing, and platform and tenants | Written from the feature documents, like groups. The owner sets the order by what is being changed next. |
+
+🏁 **M2c: library complete.** All old test-case documents are deprecated.
+
+## 4. TQPro changes (in parallel)
+
+| No. | What | Needed by | Depends on |
+|---|---|---|---|
+| T1 | Deployments write `build-info.json` for the API and for `tqweb-adm` | Slice 4 | **[TQPro]** and the lab's manual deploy steps |
+| T2 | The endpoint `system/build`, gated by `expose-build-info` | Slice 4 | **[TQPro]** |
+| T3 | Cache-busting file names for the `tqweb-adm` assets | The first recorded builds of the admin portal | **[TQPro]** |
+| T4 | Reserve `qapro` and `qa-auth` as tenant codes | Step D | **[TQPro]** |
+| T5 | A deprecation notice on each old test-case document | Wave 3a, document by document | — |
+| T6 | `*.test.perunapps.com` wildcard record, `platform.domain=test.perunapps.com` and `tqa-` tenants on AWS testing | Go-live | **[INFRA]**: DNS. **[EXT]**: the AWS test plant must run the multi-tenant build (TLINQ-115). |
+| T7 | The `qa/` adapter endpoints | Phase 2, if needed | **[TQPro]** |
+
+## 5. Phase 1: the portal, built and tested on the lab
+
+| Slice | What | Depends on |
+|---|---|---|
+| 1 | Base: OIDC sign-in, sessions, CSRF, roles, members, audit, health | M1 (step D) |
+| 2 | The import and the library pages | M2a: the inbound-groups books in MinIO. Earlier work can use the specification's example library. |
+| 3 | Test runs: sources (including "failed cases of an earlier run", across environments), assignment, version moves on import (VER-001), the order of work, the exit criteria | — |
+| 4 | Running a case: Prepare, steps, evidence, retests, build stamps (BLD) and version moves on resume (VER-002 to VER-007) | **[TQPro]**: T1 and T2 live on the lab |
+| 5 | *Deferred*: the target adapter | — |
+| 6 | Test data of a run, with values typed by hand | — |
+| 7 | Tickets: the two deployed states and the retest loop across environments (CYC-002, CYC-003) | **[YT]**: `TQAT` and its service account (step C) |
+| 8 | Exports: PDF and xlsx | — |
+| 9 | Results per test object and environment | — |
+| 10R | The results API and the robot member `lab-runner`. The runners move from files to the API. | **[LAB]**: a runner VM on `pmx01` (VMID 901 and above). The agent-sweep pilot against a person's run of the inbound-groups books. |
+
+The first manual run on the lab portal uses the inbound-groups books.
+
+🏁 **M3: lab portal usable for manual runs** (slices 1–4 and 6).
+
+🏁 **M4: lab portal complete** (slices 7–10R). This is the gate to production.
+
+## 6. Slice 11: production on AWS
+
+| What | Depends on |
+|---|---|
+| An EC2 box in the test-plant VPC in `ap-south-1`: private subnet, security groups and instance role | **[INFRA]** |
+| Proof in the route tables and security groups that no path leads to TQPro production | **[INFRA]** |
+| Server blocks for `qapro.perunapps.com` and `qa-auth.perunapps.com` on `gw01.dev`, their DNS records and their certbot certificates | **[INFRA]** |
+| The databases `qapro` and `qapro_keycloak` on `pgdb01.dev`: roles, `pg_hba`, security group | **[INFRA]** |
+| S3 buckets: evidence (no delete, versioning, archive rule) and builds. The Secrets Manager secret. | **[INFRA]** |
+| The Keycloak container on the box, with the realm `qapro` imported from the realm file | — |
+| Tailscale on the box, with an ACL limited to the lab hosts it needs | **[INFRA]** and **[LAB]** |
+| TeamCity: the build of `main`, deployment by SSH from the `cid01` agent, and the books copy build of `library/` | **[INFRA]** |
+| The deploy scripts and runbook in `scripts/qapro/`, until `perun-infra` exists. A rehearsal on a disposable `pmx01` VM. | **[LAB]** for the rehearsal. `perun-infra` does not block. |
+| The interim nightly `pg_dump`, and a restore drill | **[INFRA]** |
+| The production service account of `TQA` | **[YT]** |
+
+🏁 **M5: QAPro production deployed.** Build 1 answers on `qapro.perunapps.com`, sign-in works, and the S3 policy checks pass.
+
+## 7. Go-live and after
+
+🏁 **M6: the first real AWS testing run**, covering inbound and outbound groups. It depends on:
+- M5 and M2b;
+- **[INFRA]** and **[EXT]**: T6, meaning the wildcard DNS record, the multi-tenant build on AWS testing and `tqa-` tenants with groups master data;
+- **[INFRA]**: the automated backup of `pgdb01.dev` (the interim dump is acceptable for the first run);
+- **[YT]**: `TQA`, proved by its test ticket.
+
+🏁 **M7: lab runners report to production.** They post to `qapro.perunapps.com` over HTTPS (CYC-013).
+
+Phase 2:
+
+| What | Depends on |
+|---|---|
+| Wave 3 of the books continues, at the owner's pace | M2b |
+| Test sets, starting with the smoke set after each AWS deployment. Groups is the first. | — |
+| The reports of phase 2: defects, environments, time and coverage | — |
+| Agent-sweep cases turned into Playwright scripts, starting with groups | Several sweeps of results |
+| The test-account search (T7, slices 5 and 6) | **[TQPro]**. Only if typing values by hand proves too slow. |
+
+## 8. Critical path
+
+The critical path runs:
+1. M1: the lab VM, the realm and YouTrack.
+2. M2a and T1/T2, which are needed before slices 2 and 4.
+3. M4: the lab portal complete.
+4. Slice 11: AWS production.
+5. M6: the first real run.
+
+The books no longer sit on the critical path after M2a. Only groups (M2b) is needed for go-live.
+
+Two dependencies outside this project are worth starting early:
+1. **The multi-tenant build on AWS testing (TLINQ-115).** The first AWS run needs `tqa-` tenants there.
+2. **The backup of `pgdb01.dev`.** It protects TeamCity and the test databases today, not only the portal.
+
+The infrastructure of slice 11 can be done at any time before slice 11: buckets, the secret, DNS, and the databases and roles on `pgdb01.dev`. Doing it while the lab slices are built takes slice 11 off the critical path.

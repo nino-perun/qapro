@@ -1,0 +1,6 @@
+{
+  "commit": "4f1c2a9e7b3d5c8a0e2f4b6d8a1c3e5f7a9b0c2d",
+  "message": "TB-01: add the case of a refused sign-in after three wrong codes",
+  "committed_at": "2026-12-04T10:15:00Z",
+  "copied_at": "2026-12-04T10:19:42Z"
+}
