@@ -1,6 +1,6 @@
 # QAPro
 
-QAPro is the QA portal for TQPro. Testers run structured test books in it, record a result and evidence for each step, open YouTrack tickets for failures, and see whether a release meets its exit criteria. It runs at `qapro.perunapps.com` (production, AWS) and on the lab VM `dev-qa01`.
+QAPro is the QA portal for TQPro. Testers run structured test books in it, record a result and evidence for each step, open YouTrack tickets for failures, and see whether a release meets its exit criteria. It runs at `qapro.perunapps.com` (production, AWS) and on the lab VM `dev-qa02`.
 
 This one repository holds the portal's code, its documents and the test books.
 

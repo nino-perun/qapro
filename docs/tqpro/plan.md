@@ -30,7 +30,7 @@ Each dependency carries a tag:
 | A | The target profile and the list of spec changes | Done |
 | B | The repository `qapro`, with branches `dev` and `main`. It holds the portal's code, its documents and the books (decided 2026-12-13, in place of a separate `tqpro-qa`). | Done locally on 2026-12-13. **[OWNER]**: the GitHub repository and the first push. |
 | C | The YouTrack projects `TQA` and `TQAT`, a service account for each, and a test ticket in each that proves every field | **[YT]** |
-| D | The lab VM on `pmx03`, with PostgreSQL 16 (PGDG), MinIO and Mailpit, and the realm `qapro` on `auth.vanevski.net` | **[LAB]**: the owner builds the VM. **[TQPro]**: T4 reserves `qapro` before the realm is created. |
+| D | The lab VM on `pmx03` (2 vCPU, 4 GB, 40 GB), with MinIO and Mailpit; the database `qapro` and its roles on `dev-db03` (PostgreSQL 16); the realm `qapro` on `auth.vanevski.net` | **[LAB]**: the owner builds the VM. **[TQPro]**: T4 reserves `qapro` before the realm is created. |
 | E | Static mockups of the main pages, in the look of `tqweb-adm` | **[OWNER]**: the owner reviews them before coding starts |
 
 🏁 **M1: foundations ready.** The repositories, the YouTrack projects, the lab VM and the realm exist.
