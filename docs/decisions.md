@@ -27,3 +27,4 @@ The open points of the books are in [books/wave-1-draft-notes.md](books/wave-1-d
 | 19 | 2026-12-13 | The repository is named `qapro`. It holds the portal's code, its documents and the books, in place of the separate `tqpro-qa` repository decided on 2026-12-06. |
 | 20 | 2026-12-22 | The lab portal's database goes on `dev-db03`, the lab's PostgreSQL 16 host, beside the TQPro lab databases. The lab VM runs only the portal, MinIO and Mailpit, with 2 vCPU, 4 GB and 40 GB. |
 | 21 | 2026-12-22 | The lab VM is named `dev-qa02`. `dev-qa01` (VM 117 on `pmx03`) runs the original QA tool of Someli and stays as it is. |
+| 22 | 2026-12-25 | The lab VM keeps the host name `dev-qa2` (not `dev-qa02`). |
