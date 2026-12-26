@@ -135,7 +135,7 @@ The TQPro cycle:
 | Requirement | Mark | Rule for TQPro |
 |---|---|---|
 | ENV-001, ENV-003 | Changed | Two environments, `lab` and `aws_test`. Production is never listed. |
-| TKT-001 | Changed | The states of the QA project hold two deployed states, *Deployed in lab* and *Deployed in AWS testing*, in place of one. |
+| TKT-001 | Changed | The states of the QA project hold two deployed states, *Deployed in lab* and *Deployed in AWS-T*, in place of one. |
 | TKT-060 | Changed | By CYC-002. |
 | TKT-062, TKT-063 | Changed | Only a retest on the environment where the ticket was found sets Verified or Reopened. A retest on another environment adds a comment (CYC-003). |
 | Source "An earlier test run" (chapter 6, section 3) | Changed | Built in phase 1, in slice 3, and allowed across environments (CYC-001). |
@@ -146,7 +146,7 @@ New requirements:
 
 **CYC-001** A lab run may take as its source the failed and blocked cases of an AWS testing run. The source names that run: "Failed and blocked cases of run 41 (AWS testing)".
 
-**CYC-002** A ticket that reaches *Deployed in lab* offers a retest in a lab run that holds its case: to the robot when the case is automated, otherwise to the developer named by the test lead. A ticket that reaches *Deployed in AWS testing* offers the manual retest in the AWS run where it was found, as TKT-061 says.
+**CYC-002** A ticket that reaches *Deployed in lab* offers a retest in a lab run that holds its case: to the robot when the case is automated, otherwise to the developer named by the test lead. A ticket that reaches *Deployed in AWS-T* offers the manual retest in the AWS run where it was found, as TKT-061 says.
 
 **CYC-003** A retest on an environment other than the one where the ticket was found adds a comment to the ticket with its result, its build and a link, and changes no state. A failed lab retest therefore shows on the ticket before anyone deploys to AWS.
 

@@ -26,7 +26,7 @@ A field marked **own set** gets a value set of its own for the project. The shar
 
 | Field | Kind | Values |
 |---|---|---|
-| Type | Enum, own set | Bug, Cosmetics, Usability Problem, Performance Problem, Exception, Wrong test case. The template's Feature, Task and Epic go. |
+| Type | Enum, own set | Bug, Cosmetics, Usability Improvement, Performance Improvement, Exception, Wrong test case. Other types may stay; the portal never proposes them. |
 | Priority | Enum | Show-stopper, Critical, Major, Normal, Minor |
 | State | State, own set | Section 3 |
 | Subsystem | Owned field | The values of `TQ` (TripQlub). Sharing `TQ`'s set keeps them equal; a copy must be kept in step by hand. |
@@ -44,7 +44,7 @@ The portal sets fields by name, so the names are exactly these.
 
 | Not resolved | Resolved |
 |---|---|
-| Submitted, Open, In Progress, Deployed in lab, Deployed in AWS testing, Reopened, Verified | Duplicate, Can't Reproduce, Won't fix, Obsolete, Done, Incomplete |
+| Submitted, Open, In Progress, Deployed in lab, Deployed in AWS-T, Reopened, Verified | Duplicate, Can't Reproduce, Won't fix, Obsolete, Done, Incomplete |
 
 The template's *Fixed* and *To be discussed* go. Verified is not resolved: a retest passed, and the ticket waits for the triage to close it. A state-transition workflow, if one is attached, must let the portal move a ticket from a *Deployed in …* state to Verified or Reopened by command.
 
@@ -52,8 +52,10 @@ The template's *Fixed* and *To be discussed* go. Verified is not resolved: a ret
 
 | Account | Project | Role there | Elsewhere |
 |---|---|---|---|
-| `qapro-bot` | `TQA` | A reduced role, such as "QA portal" | Observer on `TQ`, and on `TLINQ` while runs name its tickets |
+| `qapro-bot` | `TQA` | A reduced role, such as "QA portal" | QA Reader on `TQ`, and on `TLINQ` while runs name its tickets |
 | `qapro-test-bot` | `TQAT` | The same role | The same. Nothing on `TQA`. |
+
+A YouTrack role is defined once and takes its scope from where it is granted: QA Reader granted in the access settings of `TQ` gives read on `TQ` only. The built-in Observer role must not get Read Issue, because every account holds it across YouTrack.
 
 The reduced role reads the project and its issues, creates and updates issues, adds comments and attachments, links issues and applies commands. It deletes nothing and administers nothing.
 
@@ -75,11 +77,11 @@ Read with `qapro-test-bot` through a private draft, which was deleted.
 | Item | Found | Wanted |
 |---|---|---|
 | Priority | As wanted | |
-| Type | Bug, Cosmetics, Exception, Feature, Task, Usability Improvement, Performance Improvement, Epic, Security Update, Remove Feature, Wrong test case | The names Usability Problem and Performance Problem differ. The set looks shared with other projects; if so, Wrong test case now shows there too. |
-| State | Submitted, Open, In Progress, To be discussed, Reopened, Deployed in lab, Deployed in AWS-T, Verified; resolved: Can't Reproduce, Duplicate, Done, Won't fix, Incomplete, Obsolete | *Deployed in AWS-T* in place of *Deployed in AWS testing*. *To be discussed* is extra and harmless. |
+| Type | Bug, Cosmetics, Exception, Feature, Task, Usability Improvement, Performance Improvement, Epic, Security Update, Remove Feature, Wrong test case | A copy, not shared. The owner keeps YouTrack's names (Usability Improvement, Performance Improvement); the docs follow them. |
+| State | Submitted, Open, In Progress, To be discussed, Reopened, Deployed in lab, Deployed in AWS-T, Verified; resolved: Can't Reproduce, Duplicate, Done, Won't fix, Incomplete, Obsolete | The owner keeps *Deployed in AWS-T*; the docs follow it. *To be discussed* is extra and harmless. |
 | Assignee | `perunyt` and the group TQPro QA Test Team | |
 | Subsystem | 20 values, every value of the books among them | |
 | Fix versions, Affected versions, Fixed in build | Present, with no values yet | |
-| Environment, Test Case, Test Run | **Missing** | Section 2 |
+| Environment, Test Case, Test Run | Added later the same day. Environment holds Lab and *AWS Testting* | The second value should read *AWS testing*, the tracker value of the environment (target profile, section 3). |
 | Found in build | Missing | Optional |
-| Access of `qapro-test-bot` | `TQAT` only | Observer on `TQ`, and on `TLINQ` while runs name its tickets |
+| Access of `qapro-test-bot` | After the fixes of the same day: the role QA Reader (Read Issue, Read Comment) on `TQ` and `TLINQ`, and Contributor on `TQAT`, which includes Update Issue, Link Issue and the private fields, and also the delete permissions. The built-in Observer role is granted to every account across YouTrack, so it is left with its two original permissions. | Read on `TQ`, and on `TLINQ` while runs name its tickets. On `TQA`, a role without delete (TKT-004). |

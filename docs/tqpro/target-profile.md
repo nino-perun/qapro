@@ -48,7 +48,7 @@ Production is never an environment of the portal (ENV-003). Neither environment 
 | Key | Label | Words | Tracker value | Deployed state | Base URL | Reachable | Who tests there |
 |---|---|---|---|---|---|---|---|
 | `lab` | Lab | the lab | Lab | Deployed in lab | `https://tqa-<name>.vanevski.net`. Reached over Tailscale. | No (no adapter). Builds are read. | The automated runners (agent sweeps, the API suite, later Playwright scripts), and developers |
-| `aws_test` | AWS testing | AWS testing | AWS testing | Deployed in AWS testing | `https://tqa-<name>.test.perunapps.com`, with a wildcard record `*.test.perunapps.com` that points to the test plant's gateway. **Decided** | No (no adapter). Builds are read. | Manual testers |
+| `aws_test` | AWS testing | AWS testing | AWS testing | Deployed in AWS-T | `https://tqa-<name>.test.perunapps.com`, with a wildcard record `*.test.perunapps.com` that points to the test plant's gateway. **Decided** | No (no adapter). Builds are read. | Manual testers |
 
 **Decided**: both environments, and the cycle of [spec-changes](spec-changes.md), section 7. Multi-tenancy runs on both, with no functional difference.
 
@@ -120,11 +120,11 @@ The robot member that the automated runners post as is described in section 11.3
 | QA project internal id | - | `TQAT`: `0-3` (read 2026-12-26). `TQA`: read once it exists. |
 | Project of production defects, for the subsystem values | - | `TQ` (TripQlub), which has a Subsystem field. **Fact** (owner, 2026-12-26; this row said `TLINQ` until then) |
 | Subsystem values | - | The values of the Subsystem field of `TQ`, read by the portal. `TQAT` holds a copy of them (2026-12-26). The values the books use, listed next, were all found in that copy on 2026-12-26. `TQ` also holds older names (Odoo Plugin, Rayna Act Plugin, API Server, Web Frontend, Amadeus Plugin, Base Client, NTS Plugin) and Payment GW. They are TQPro's components, not product features: `tqpro-api`, `tqpro-app` and `tqpro-common`; the plugins `tq-odoo`, `tq-rayna`, `tq-gglbl`, `tq-tiqets`, `tq-gflights` and `tq-whatsapp`; and the portals `web-adm`, `web-b2b` and `web-pub`. **Fact** (owner, 2026-12-07) |
-| Ticket types | Bug, Cosmetics, Usability Problem, Performance Problem, Exception, Wrong test case | The defaults |
+| Ticket types | Bug, Cosmetics, Usability Problem, Performance Problem, Exception, Wrong test case | Bug, Cosmetics, Usability Improvement, Performance Improvement, Exception, Wrong test case: the names in YouTrack. **Decided** (owner, 2026-12-26). The type set of the QA projects also holds Feature, Task, Epic, Security Update and Remove Feature, which the portal never proposes. |
 | Ticket priorities, highest first | Show-stopper, Critical, Major, Normal, Minor | The defaults |
 | Case priority to ticket priority | Critical → Critical, High → Major, Normal → Normal, Low → Minor | The defaults |
 | Priorities that fail the exit criterion | Show-stopper, Critical | The defaults |
-| States, and which are resolved | As [10-ticketing](../spec/10-ticketing.md) | As chapter 10, with two deployed states, *Deployed in lab* and *Deployed in AWS testing*, in place of one (spec-changes, section 7). |
+| States, and which are resolved | As [10-ticketing](../spec/10-ticketing.md) | As chapter 10, with two deployed states, *Deployed in lab* and *Deployed in AWS-T*, in place of one (spec-changes, section 7). |
 | Service account login | - | `qapro-bot`, one for each project. **Assumption** |
 | Triage person login | - | The owner |
 | Project of change tickets | - | `TQ` (TripQlub) for the version under test. `TLINQ` holds the tickets of the live single-tenant version. **Fact** (owner, 2026-12-26) |
