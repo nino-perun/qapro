@@ -33,7 +33,7 @@ When the portal repository exists, copy this file into it as `target-profile.md`
 | Roles of a user in a tenant, keys and labels | `owner`, `manager`, `member` | `guest` Guest, `agent` Agent, `manager` Manager, `finance` Finance, `admin` Administrator. **Fact** (`KeycloakRealmProvisioner.REALM_ROLES`). There is also the platform role `platform-admin`, held in the Keycloak `master` realm and outside any tenant. |
 | Build components, keys and labels | `api` API build, `app` app build | `api` API build (`/var/tqpro/api-NNN`) and `adm` Admin portal build (`tqweb-adm`, `release-NNN`). **Decided**. Each environment reports both itself; see section 11.1. |
 | Release pattern | `^\d\d\.\d\d$`, such as 26.12 | None for now. TQPro has build numbers only, so the field Release of a run is hidden until a pattern is set. **Decided** (no releases yet); the effect is described in spec-changes, section 6. |
-| Change ticket pattern | `^(FEAT\|MAINT)-\d+$` | `^(TLINQ\|TQ)-\d+$`. **Fact** (`TLINQ-NNN` today; older tickets are `TQ-NNN`) |
+| Change ticket pattern | `^(FEAT\|MAINT)-\d+$` | `^(TQ\|TLINQ)-\d+$`. **Fact** (owner, 2026-12-26): `TQ-NNN` is the YouTrack project TripQlub, the multi-tenant SaaS version under test; `TLINQ-NNN` is the current live single-tenant version. |
 | Object kinds the adapter searches, as written after `object:` in a case | `draft`, `post` | `tenant`, `user`, `customer`, `booking`. **Assumption**. There is no adapter in phase 1, so testers type these values by hand from the catalogue. The checker still validates the kinds. |
 | Has feature flags | Yes | No. **Fact**. Every flag requirement is dropped (spec-changes, section 3). |
 | Flag availability values and what each means for a tenant | `default_on`, `default_on_new`, `on_request`, `internal` | Not applicable. |
@@ -117,9 +117,9 @@ The robot member that the automated runners post as is described in section 11.3
 |---|---|---|
 | YouTrack address | - | `https://track.perunapps.com`. **Fact** |
 | QA project name and short key | - | Production portal: "TQPro QA", key `TQA`. Lab portal: the separate test project, key `TQAT`. **Decided** |
-| QA project internal id | - | Read once the projects exist |
-| Project of production defects, for the subsystem values | - | `TLINQ`, which has a Subsystem field. **Fact** |
-| Subsystem values | - | The values of the Subsystem field of `TLINQ`, read by the portal. They are TQPro's components, not product features: `tqpro-api`, `tqpro-app` and `tqpro-common`; the plugins `tq-odoo`, `tq-rayna`, `tq-gglbl`, `tq-tiqets`, `tq-gflights` and `tq-whatsapp`; and the portals `web-adm`, `web-b2b` and `web-pub`. **Fact** (owner, 2026-12-07) |
+| QA project internal id | - | `TQAT`: `0-3` (read 2026-12-26). `TQA`: read once it exists. |
+| Project of production defects, for the subsystem values | - | `TQ` (TripQlub), which has a Subsystem field. **Fact** (owner, 2026-12-26; this row said `TLINQ` until then) |
+| Subsystem values | - | The values of the Subsystem field of `TQ`, read by the portal. `TQAT` holds a copy of them (2026-12-26). The values the books use, listed next, were all found in that copy on 2026-12-26. `TQ` also holds older names (Odoo Plugin, Rayna Act Plugin, API Server, Web Frontend, Amadeus Plugin, Base Client, NTS Plugin) and Payment GW. They are TQPro's components, not product features: `tqpro-api`, `tqpro-app` and `tqpro-common`; the plugins `tq-odoo`, `tq-rayna`, `tq-gglbl`, `tq-tiqets`, `tq-gflights` and `tq-whatsapp`; and the portals `web-adm`, `web-b2b` and `web-pub`. **Fact** (owner, 2026-12-07) |
 | Ticket types | Bug, Cosmetics, Usability Problem, Performance Problem, Exception, Wrong test case | The defaults |
 | Ticket priorities, highest first | Show-stopper, Critical, Major, Normal, Minor | The defaults |
 | Case priority to ticket priority | Critical → Critical, High → Major, Normal → Normal, Low → Minor | The defaults |
@@ -127,7 +127,7 @@ The robot member that the automated runners post as is described in section 11.3
 | States, and which are resolved | As [10-ticketing](../spec/10-ticketing.md) | As chapter 10, with two deployed states, *Deployed in lab* and *Deployed in AWS testing*, in place of one (spec-changes, section 7). |
 | Service account login | - | `qapro-bot`, one for each project. **Assumption** |
 | Triage person login | - | The owner |
-| Project of change tickets | - | `TLINQ`. Older tickets are `TQ`. **Fact** |
+| Project of change tickets | - | `TQ` (TripQlub) for the version under test. `TLINQ` holds the tickets of the live single-tenant version. **Fact** (owner, 2026-12-26) |
 
 ## 8. Limits and times
 

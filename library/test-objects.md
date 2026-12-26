@@ -25,7 +25,7 @@ Each test case names its test objects, its priority and what it uses, in three l
 
 A case names one test object at least that is not cross-cutting. The first test object of a case gives the subsystem of a ticket raised from it, so put the domain object first.
 
-The subsystems are the components of TQPro, as the field Subsystem of the YouTrack project `TLINQ` names them: `tqpro-api`, `tqpro-app` and `tqpro-common`; the plugins `tq-odoo`, `tq-rayna`, `tq-gglbl`, `tq-tiqets`, `tq-gflights` and `tq-whatsapp`; and the portals `web-adm`, `web-b2b` and `web-pub`. The default subsystem of a test object is where most of its faults are expected. The tester changes it on the ticket when the fault lies elsewhere.
+The subsystems are the components of TQPro, as the field Subsystem of the YouTrack project `TQ` (TripQlub) names them (checked on 2026-12-26 against the copy in `TQAT`): `tqpro-api`, `tqpro-app` and `tqpro-common`; the plugins `tq-odoo`, `tq-rayna`, `tq-gglbl`, `tq-tiqets`, `tq-gflights` and `tq-whatsapp`; and the portals `web-adm`, `web-b2b` and `web-pub`. The default subsystem of a test object is where most of its faults are expected. The tester changes it on the ticket when the fault lies elsewhere.
 
 ## The Test Object List
 
