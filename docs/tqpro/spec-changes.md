@@ -234,7 +234,7 @@ New requirements:
 | OPS-027 | Changed | The deploy scripts, the realm file and the runbook live in `perun-infra`, the project-wide infrastructure repository, in `qapro/`. Until it exists they live in `scripts/qapro/` of the TQPro repository and move with the rest of `scripts/`. |
 | OPS-030 | Changed | A TeamCity build of the `qapro` repository copies `library/` to `qa-books/` on each merge to `main`. For the lab portal, the copy script writes to the lab's MinIO by hand. |
 | OPS-040, EVD-022, EVD-024 | Kept | MinIO in the lab cannot prove the no-delete policy, versioning or the archive rule. They are checked on S3 in the runbook right after the first production deployment (OPS-082). |
-| OPS-070 | Changed | The lab box is a VM on `pmx03`, built by the owner. It runs MinIO and Mailpit. Its database `qapro` is on the lab's PostgreSQL 16 host `dev-db03`, as production's is on `pgdb01.dev`. The identity provider is the lab Keycloak `auth.vanevski.net` (section 11), not a container. Rehearsals (OPS-028) and the integration tests' throwaway databases (OPS-073) run on disposable VMs on `pmx01`, VMID 901 and above. |
+| OPS-070 | Changed | The lab box is a VM on `pmx03`, built by the owner. It runs MinIO. It has no mail catcher: the lab realm sends real mail through Zoho, with an app-specific password kept only in the Keycloak console (decision 24). Its database `qapro` is on the lab's PostgreSQL 16 host `dev-db03`, as production's is on `pgdb01.dev`. The identity provider is the lab Keycloak `auth.vanevski.net` (section 11), not a container. Rehearsals (OPS-028) and the integration tests' throwaway databases (OPS-073) run on disposable VMs on `pmx01`, VMID 901 and above. |
 
 New requirements:
 
