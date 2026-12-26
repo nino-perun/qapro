@@ -48,7 +48,7 @@ Production is never an environment of the portal (ENV-003). Neither environment 
 | Key | Label | Words | Tracker value | Deployed state | Base URL | Reachable | Who tests there |
 |---|---|---|---|---|---|---|---|
 | `lab` | Lab | the lab | Lab | Deployed in lab | `https://tqa-<name>.vanevski.net`. Reached over Tailscale. | No (no adapter). Builds are read. | The automated runners (agent sweeps, the API suite, later Playwright scripts), and developers |
-| `aws_test` | AWS testing | AWS testing | AWS testing | Deployed in AWS-T | `https://tqa-<name>.test.perunapps.com`, with a wildcard record `*.test.perunapps.com` that points to the test plant's gateway. **Decided** | No (no adapter). Builds are read. | Manual testers |
+| `aws_test` | AWS testing | AWS testing | AWS Testing | Deployed in AWS-T | `https://tqa-<name>.test.perunapps.com`, with a wildcard record `*.test.perunapps.com` that points to the test plant's gateway. **Decided** | No (no adapter). Builds are read. | Manual testers |
 
 **Decided**: both environments, and the cycle of [spec-changes](spec-changes.md), section 7. Multi-tenancy runs on both, with no functional difference.
 
@@ -126,7 +126,7 @@ The robot member that the automated runners post as is described in section 11.3
 | Priorities that fail the exit criterion | Show-stopper, Critical | The defaults |
 | States, and which are resolved | As [10-ticketing](../spec/10-ticketing.md) | As chapter 10, with two deployed states, *Deployed in lab* and *Deployed in AWS-T*, in place of one (spec-changes, section 7). |
 | Service account login | - | `qapro-bot`, one for each project. **Assumption** |
-| Triage person login | - | The owner |
+| Triage person login | - | `nvanevski`, the owner (setting `QA_YOUTRACK_ASSIGNEE`). **Decided** (owner, 2026-12-26). `perunyt` is another account and never the triage person. |
 | Project of change tickets | - | `TQ` (TripQlub) for the version under test. `TLINQ` holds the tickets of the live single-tenant version. **Fact** (owner, 2026-12-26) |
 
 ## 8. Limits and times
