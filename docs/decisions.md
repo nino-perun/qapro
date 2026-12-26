@@ -28,3 +28,4 @@ The open points of the books are in [books/wave-1-draft-notes.md](books/wave-1-d
 | 20 | 2026-12-22 | The lab portal's database goes on `dev-db03`, the lab's PostgreSQL 16 host, beside the TQPro lab databases. The lab VM runs only the portal, MinIO and Mailpit, with 2 vCPU, 4 GB and 40 GB. |
 | 21 | 2026-12-22 | The lab VM is named `dev-qa02`. `dev-qa01` (VM 117 on `pmx03`) runs the original QA tool of Someli and stays as it is. |
 | 22 | 2026-12-25 | The lab VM keeps the host name `dev-qa2` (not `dev-qa02`). |
+| 23 | 2026-12-26 | The lab portal's address is `https://qapro.vanevski.net`. The realm `qapro` on `auth.vanevski.net` is created by the realm script with a `master` realm administrator, not with TQPro's platform service account, so no TQPro credential can manage QAPro's members (IAM-014). The realm file, the script and the sign-in rehearsal live in TQPro under `scripts/qapro/keycloak/`. |

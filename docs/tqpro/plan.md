@@ -30,7 +30,7 @@ Each dependency carries a tag:
 | A | The target profile and the list of spec changes | Done |
 | B | The repository `qapro`, with branches `dev` and `main`. It holds the portal's code, its documents and the books (decided 2026-12-13, in place of a separate `tqpro-qa`). | Done locally on 2026-12-13. **[OWNER]**: the GitHub repository and the first push. |
 | C | The YouTrack projects `TQA` and `TQAT`, a service account for each, and a test ticket in each that proves every field | **[YT]** |
-| D | The lab VM on `pmx03` (2 vCPU, 4 GB, 40 GB), with MinIO and Mailpit; the database `qapro` and its roles on `dev-db03` (PostgreSQL 16); the realm `qapro` on `auth.vanevski.net` | **[LAB]**: the owner builds the VM. **[TQPro]**: T4 reserves `qapro` before the realm is created. |
+| D | The lab VM on `pmx03` (2 vCPU, 4 GB, 40 GB), with MinIO and Mailpit; the database `qapro` and its roles on `dev-db03` (PostgreSQL 16); the realm `qapro` on `auth.vanevski.net` | Partly done. The VM `dev-qa2` is built (2026-12-25). The database and its roles exist on `dev-db03` (2026-12-22). The realm `qapro` was created on `auth.vanevski.net` on 2026-12-26 by the realm script, after two rehearsals on throwaway Keycloak containers. **[OWNER]**: the passwords of `qapro_owner` and `qapro_app`; the realm's mail server; the owner's own account in `qa-admins` and `qa-leads`; the DHCP reservation for `.81`; the DNS name `qapro.vanevski.net`. MinIO and Mailpit are still to be set up on the VM. |
 | E | Static mockups of the main pages, in the look of `tqweb-adm` | **[OWNER]**: the owner reviews them before coding starts |
 
 🏁 **M1: foundations ready.** The repositories, the YouTrack projects, the lab VM and the realm exist.
@@ -98,7 +98,7 @@ Cases that only call the API go to `api-suite/` in each wave and do not become b
 | T1 | Deployments write `build-info.json` for the API and for `tqweb-adm` | Slice 4 | **[TQPro]** and the lab's manual deploy steps |
 | T2 | The endpoint `system/build`, gated by `expose-build-info` | Slice 4 | **[TQPro]** |
 | T3 | Cache-busting file names for the `tqweb-adm` assets | The first recorded builds of the admin portal | **[TQPro]** |
-| T4 | Reserve `qapro` and `qa-auth` as tenant codes | Step D | **[TQPro]** |
+| T4 | Reserve `qapro` and `qa-auth` as tenant codes | Step D | Done on 2026-12-26 (TQPro `897c6217`, pushed). The lab still needs the new API build on `api02` and the scripts on `lab-cid`. |
 | T5 | A deprecation notice on each old test-case document | Wave 3a, document by document | — |
 | T6 | `*.test.perunapps.com` wildcard record, `platform.domain=test.perunapps.com` and `tqa-` tenants on AWS testing | Go-live | **[INFRA]**: DNS. **[EXT]**: the AWS test plant must run the multi-tenant build (TLINQ-115). |
 | T7 | The `qa/` adapter endpoints | Phase 2, if needed | **[TQPro]** |
