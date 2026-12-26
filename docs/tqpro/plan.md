@@ -30,7 +30,7 @@ Each dependency carries a tag:
 | A | The target profile and the list of spec changes | Done |
 | B | The repository `qapro`, with branches `dev` and `main`. It holds the portal's code, its documents and the books (decided 2026-12-13, in place of a separate `tqpro-qa`). | Done locally on 2026-12-13. **[OWNER]**: the GitHub repository and the first push. |
 | C | The YouTrack projects `TQA` and `TQAT`, a service account for each, and a test ticket in each that proves every field | **[YT]** |
-| D | The lab VM on `pmx03` (2 vCPU, 4 GB, 40 GB), with MinIO; the database `qapro` and its roles on `dev-db03` (PostgreSQL 16); the realm `qapro` on `auth.vanevski.net` | Partly done. The VM `dev-qa2` is built (2026-12-25). The database and its roles exist on `dev-db03` (2026-12-22). The realm `qapro` was created on `auth.vanevski.net` on 2026-12-26 by the realm script, after two rehearsals on throwaway Keycloak containers. The passwords of `qapro_owner` and `qapro_app` and the DHCP reservation for `.81` are done (2026-12-26). **[OWNER]**: the realm's mail server (Zoho, decision 24); the owner's own account in `qa-admins` and `qa-leads`; the DNS name `qapro.vanevski.net`. MinIO is still to be set up on the VM. |
+| D | The lab VM on `pmx03` (2 vCPU, 4 GB, 40 GB), with Garage as the S3 store; the database `qapro` and its roles on `dev-db03` (PostgreSQL 16); the realm `qapro` on `auth.vanevski.net` | Partly done. The VM `dev-qa2` is built (2026-12-25). The database and its roles exist on `dev-db03` (2026-12-22). The realm `qapro` was created on `auth.vanevski.net` on 2026-12-26 by the realm script, after two rehearsals on throwaway Keycloak containers. The passwords of `qapro_owner` and `qapro_app` and the DHCP reservation for `.81` are done (2026-12-26). **[OWNER]**: the realm's mail server (Zoho, decision 24); the owner's own account in `qa-admins` and `qa-leads`; the DNS name `qapro.vanevski.net`. Garage (decision 25): the setup script passed two rehearsals on the VM on 2026-12-26; **[OWNER]** runs it, since it makes the store's secrets. |
 | E | Static mockups of the main pages, in the look of `tqweb-adm` | **[OWNER]**: the owner reviews them before coding starts |
 
 🏁 **M1: foundations ready.** The repositories, the YouTrack projects, the lab VM and the realm exist.
@@ -51,7 +51,7 @@ Each wave runs the slices of the specification for its own scope:
 | 0.2 | The checker script. Built in wave 1 only, then reused. |
 | 0.3 | Tag every case with its test objects, priority and uses. Agents propose the tags on a review sheet, and the test lead reviews the sheet. |
 | 0.4 | Placeholders and the Test data tables. Test accounts use `tqa-` tenants, with a value for each environment. |
-| 0.5 | Copy the books to the books location. In wave 1 this is the copy script to the lab's MinIO. The TeamCity build that copies to S3 is set up before slice 11. |
+| 0.5 | Copy the books to the books location. In wave 1 this is the copy script to the lab's Garage. The TeamCity build that copies to S3 is set up before slice 11. |
 
 Cases that only call the API go to `api-suite/` in each wave and do not become books.
 
@@ -108,7 +108,7 @@ Cases that only call the API go to `api-suite/` in each wave and do not become b
 | Slice | What | Depends on |
 |---|---|---|
 | 1 | Base: OIDC sign-in, sessions, CSRF, roles, members, audit, health | M1 (step D) |
-| 2 | The import and the library pages | M2a: the inbound-groups books in MinIO. Earlier work can use the specification's example library. |
+| 2 | The import and the library pages | M2a: the inbound-groups books in the lab's Garage. Earlier work can use the specification's example library. |
 | 3 | Test runs: sources (including "failed cases of an earlier run", across environments), assignment, version moves on import (VER-001), the order of work, the exit criteria | — |
 | 4 | Running a case: Prepare, steps, evidence, retests, build stamps (BLD) and version moves on resume (VER-002 to VER-007) | **[TQPro]**: T1 and T2 live on the lab |
 | 5 | *Deferred*: the target adapter | — |
