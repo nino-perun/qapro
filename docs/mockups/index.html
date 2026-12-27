@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAPro mockups, version 1</title>
+<link rel="stylesheet" href="assets/bootstrap.min.css">
+<link rel="stylesheet" href="assets/bootstrap-icons.min.css">
+<link rel="stylesheet" href="assets/qapro.css">
+</head>
+<body class="qapro">
+<div class="mock-page">
+
+<div class="mock-intro">
+  <h4 class="mb-2"><i class="bi bi-window-stack me-2"></i>QAPro mockups, version 1</h4>
+  <p class="mb-2">Static screens of the portal's main pages, for the owner's check before slice 1 is coded (UX-001, delivery step E). The look copies the TQPro admin portal. The cases are real cases of the library, word for word. The people, runs, tickets, builds and the changes between case versions are invented.</p>
+  <p class="mb-2">Each screen names the member it shows and the slice that builds it (UX-002). Screens 2 and 21 show the narrow width of 390 pixels (UX-050). Nothing loads from outside this folder (UX-052), and the file opens without a server.</p>
+  <p class="mb-3 qa-muted-small">Invented members: Sara Ilić (administrator), Mira Kovač (test lead), Lina Haddad, Omar Siddiqui and Petra Novak (testers), Daniel Reyes (viewer). Environments: Lab and AWS testing. Builds on AWS testing: API 646 since 14:02 UTC (645 before), admin portal 212. Tickets are in the YouTrack project TQA. Today is 26 December 2026, 14:20 UTC.</p>
+  <ol class="mock-toc mb-0">
+    <li><a href="#s01">My work</a> · Lina, tester</li>
+    <li><a href="#s02">My work at 390 pixels</a> · Lina</li>
+    <li><a href="#s03">How it works</a> · Lina</li>
+    <li><a href="#s04">Library: the books</a> · Mira, test lead</li>
+    <li><a href="#s05">A book: TB-14</a> · Mira</li>
+    <li><a href="#s06">A case: TC-14-04</a> · Mira</li>
+    <li><a href="#s07">Import</a> · Mira</li>
+    <li><a href="#s08">Test runs</a> · Mira</li>
+    <li><a href="#s09">New run, part 1: describe</a> · Mira</li>
+    <li><a href="#s10">New run, part 2: choose the cases</a> · Mira</li>
+    <li><a href="#s11">New run, part 3: the test data</a> · Mira</li>
+    <li><a href="#s12">New run, part 4: assign the testers</a> · Mira</li>
+    <li><a href="#s13">A test run</a> · Mira</li>
+    <li><a href="#s14">My test data</a> · Lina</li>
+    <li><a href="#s15">A test: Prepare</a> · Lina</li>
+    <li><a href="#s16">A test: a step</a> · Lina</li>
+    <li><a href="#s17">A test: after a failed step</a> · Lina</li>
+    <li><a href="#s18">A test: the case and the builds changed</a> · Omar, tester</li>
+    <li><a href="#s19">A test: clean up and close</a> · Lina</li>
+    <li><a href="#s20">Steps sent to me</a> · Omar</li>
+    <li><a href="#s21">A step at 390 pixels</a> · Lina</li>
+    <li><a href="#s22">Readiness</a> · Daniel, viewer</li>
+    <li><a href="#s23">Members and audit</a> · Sara, administrator</li>
+    <li><a href="#s24">Not allowed</a> · Daniel</li>
+  </ol>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="mock-screen" id="s01">
+  <div class="mock-label"><span class="mock-no">Screen 1</span><span class="mock-title">My work</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/my-work</code> · Built in slices 3, 4 and 6</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-next-card">
+        <div class="flex-grow-1">
+          <div class="qa-next-label">Your next step</div>
+          <div class="qa-next-text">Continue case TC-14-04 at step 3</div>
+          <div class="qa-next-sub">Inbound groups, first AWS pass · AWS testing</div>
+        </div>
+        <a class="btn btn-next btn-lg" href="#s16">Continue</a>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3"><div class="tq-kpi-card primary"><div class="kpi-value">12</div><div class="kpi-label">Cases to test</div></div></div>
+        <div class="col-6 col-lg-3"><div class="tq-kpi-card info"><div class="kpi-value">0</div><div class="kpi-label">Steps sent to me</div></div></div>
+        <div class="col-6 col-lg-3"><div class="tq-kpi-card warning"><div class="kpi-value">1</div><div class="kpi-label">Retests waiting</div></div></div>
+        <div class="col-6 col-lg-3"><div class="tq-kpi-card secondary"><div class="kpi-value">1</div><div class="kpi-label">Accounts to prepare</div></div></div>
+      </div>
+
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-check"></i> My cases</h5><span class="qa-muted-small">In the order of work</span></div>
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Case</th><th>Run</th><th>Priority</th><th>State</th><th class="text-end pe-3">Action</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-01</span> A room is added by hand and keeps every field</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-danger">Critical</span></td><td><span class="badge bg-success">Passed</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s19">Open</a></td></tr>
+                <tr class="table-active"><td class="ps-3"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-danger">Critical</span></td><td><span class="badge bg-primary">Being tested</span> <span class="qa-muted-small">at step 3</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-primary" href="#s16">Continue</a></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-03</span> Auto-Add creates the rooms that the unassigned passengers need</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-warning text-dark">High</span></td><td><span class="badge bg-secondary">Not started</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-primary" href="#s15">Start</a></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-05</span> A room takes no more passengers than its capacity and extra bed, negative</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-warning text-dark">High</span></td><td><span class="badge bg-secondary">Not started</span><div class="qa-muted-small">This case waits for TC-14-04.</div></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s15">Start</a></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-07</span> A passenger is removed from a room and is free again</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-warning text-dark">High</span></td><td><span class="badge bg-secondary">Not started</span><div class="qa-muted-small">This case waits for TC-14-04.</div></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s15">Start</a></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-02</span> The room type proposes the capacity, and rooms are numbered in sequence</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-info text-dark">Normal</span></td><td><span class="badge bg-secondary">Not started</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s15">Start</a></td></tr>
+                <tr><td colspan="5" class="ps-3 py-2"><button class="btn btn-link btn-sm p-0" type="button" aria-expanded="false">Show the other 7 cases</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-arrow-repeat"></i> Retests that wait</h5></div>
+            <div class="content-card-body">
+              <div class="d-flex align-items-start gap-3">
+                <div class="flex-grow-1">
+                  <div><span class="qa-key-text">TC-12-11</span> Passengers are imported from an Excel file</div>
+                  <div class="qa-muted-small">TQA-14 reached Deployed in AWS-T on 24 December 2026 · Inbound groups, first AWS pass</div>
+                </div>
+                <a class="btn btn-sm btn-primary" href="#s18">Start the retest</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-gear"></i> Accounts to prepare</h5></div>
+            <div class="content-card-body">
+              <div class="d-flex align-items-start gap-3">
+                <div class="flex-grow-1">
+                  <div><span class="qa-key-text">GRP-AGENT-2</span> for Petra Novak · Inbound groups, first AWS pass</div>
+                  <div class="qa-muted-small">Note from Mira Kovač: "Create a second agent in tqa-alpha with SP-03 and give Petra the user name."</div>
+                </div>
+                <button class="btn btn-sm btn-success" type="button">It is prepared</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-plus"></i> Free cases</h5><span class="qa-muted-small">Cases without a tester in running runs</span></div>
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Case</th><th>Run</th><th>Priority</th><th>Steps</th><th class="text-end pe-3">Action</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-13-11</span> A cancelled booking leaves the totals, the quotation and the schedule</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-danger">Critical</span></td><td>9</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-primary" type="button">Take this case</button></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-13-14</span> The rates of a booking are the defaults of its new rooms</td><td>Inbound groups, first AWS pass</td><td><span class="badge bg-warning text-dark">High</span></td><td>6</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-primary" type="button">Take this case</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="qa-muted-small">Times are in UTC. Last read from YouTrack at 14:17 UTC.</p>
+    </div>
+  </div>
+  <p class="mock-note">The counter of My work in the top bar, 14, adds the 12 cases to start or continue, the retest and the account to prepare. Free cases do not count (UX-030). "Runs where a value of mine is missing" shows only when one exists; Lina has none here.</p>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="mock-screen" id="s02">
+  <div class="mock-label"><span class="mock-no">Screen 2</span><span class="mock-title">My work at 390 pixels</span><span class="mock-meta">Shown to Lina Haddad, tester · Built in slices 3, 4 and 6</span></div>
+  <div class="mock-frame narrow">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s02"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><div class="d-flex align-items-center gap-2"><span class="badge rounded-pill qa-count">14</span><button class="btn btn-outline-light btn-sm" type="button" aria-label="Menu for Lina Haddad"><i class="bi bi-list"></i></button></div></nav>
+    <div class="mock-body">
+      <div class="qa-next-card">
+        <div class="flex-grow-1">
+          <div class="qa-next-label">Your next step</div>
+          <div class="qa-next-text">Continue case TC-14-04 at step 3</div>
+          <div class="qa-next-sub">Inbound groups, first AWS pass · AWS testing</div>
+        </div>
+        <a class="btn btn-next w-100" href="#s21">Continue</a>
+      </div>
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-check"></i> My cases</h5></div>
+        <div class="list-group list-group-flush">
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between gap-2"><span class="qa-key-text">TC-14-04</span><span class="badge bg-danger">Critical</span></div>
+            <div class="small">Passengers are assigned to a room and leave the list of unassigned</div>
+            <div class="d-flex justify-content-between align-items-center mt-1"><span class="badge bg-primary">Being tested</span><a class="btn btn-sm btn-primary" href="#s21">Continue</a></div>
+          </div>
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between gap-2"><span class="qa-key-text">TC-14-03</span><span class="badge bg-warning text-dark">High</span></div>
+            <div class="small">Auto-Add creates the rooms that the unassigned passengers need</div>
+            <div class="d-flex justify-content-between align-items-center mt-1"><span class="badge bg-secondary">Not started</span><a class="btn btn-sm btn-outline-primary" href="#s15">Start</a></div>
+          </div>
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between gap-2"><span class="qa-key-text">TC-14-05</span><span class="badge bg-warning text-dark">High</span></div>
+            <div class="small">A room takes no more passengers than its capacity and extra bed, negative</div>
+            <div class="qa-muted-small">This case waits for TC-14-04.</div>
+            <div class="d-flex justify-content-between align-items-center mt-1"><span class="badge bg-secondary">Not started</span><a class="btn btn-sm btn-outline-primary" href="#s15">Start</a></div>
+          </div>
+          <div class="list-group-item"><button class="btn btn-link btn-sm p-0" type="button">Show the other 10 cases</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">At 390 pixels the tables become lists, so no page scrolls sideways (UX-050).</p>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="mock-screen" id="s03">
+  <div class="mock-label"><span class="mock-no">Screen 3</span><span class="mock-title">How it works</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/guide</code> · Built in slice 1</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-signpost-2 me-2"></i>How it works</h4></div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-check"></i> For a tester</h5></div>
+            <div class="content-card-body">
+              <ol class="mb-0">
+                <li class="mb-2">Open <strong>My work</strong>. The dark card at the top names the one thing to do next. Press its button.</li>
+                <li class="mb-2">Before your first case of a run, fill in <strong>My test data</strong>: the accounts you test with on that environment. A case whose account has no value cannot start.</li>
+                <li class="mb-2">A test has four parts: <strong>Prepare</strong>, <strong>Steps</strong>, <strong>Clean up</strong> and <strong>Close</strong>. The blue line Now always says what to do on the screen.</li>
+                <li class="mb-2">In Prepare, tick each precondition when it holds, then press <strong>Start step 1</strong>.</li>
+                <li class="mb-2">For each step, do the action and compare with the expected result. Press <strong>P</strong> Passed, <strong>F</strong> Failed, <strong>B</strong> Blocked or <strong>N</strong> Not applicable. A failed or blocked step needs what you saw and at least one file. Paste a screenshot with Ctrl+V.</li>
+                <li class="mb-2">After a failed step, create a YouTrack ticket, add the fault to an open ticket, or decide later.</li>
+                <li class="mb-2">If you cannot do a step, such as a database query, press <strong>I cannot do this step</strong> and send it to a colleague who can.</li>
+                <li class="mb-0">In Clean up, undo what the case changed, then press <strong>Close the case</strong>. The next case waits on the dark card.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-gear"></i> For a test lead</h5></div>
+            <div class="content-card-body"><p class="mb-0 text-muted">Import the books, build a test run in four parts, start it, watch its page, and close it when its tickets are resolved.</p></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-plus"></i> A new member</h5></div>
+            <div class="content-card-body">
+              <p>The portal has no sign-up. To add a member, write to the administrator of the sign-in service and name the group to give:</p>
+              <ul class="mb-0"><li><code>qa-testers</code> for a tester</li><li><code>qa-leads</code> for a test lead</li><li><code>qa-viewers</code> for a viewer</li><li><code>qa-admins</code> for an administrator</li></ul>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-shield-lock"></i> Files</h5></div>
+            <div class="content-card-body"><p class="mb-0">Files must show no password, no token and no customer data. You confirm this once in each test, before the first file.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="mock-screen" id="s04">
+  <div class="mock-label"><span class="mock-no">Screen 4</span><span class="mock-title">Library: the books</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/library</code> · Built in slice 2</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item active" aria-current="page"><i class="bi bi-journal-bookmark"></i> Library</li></ol></nav>
+      <div class="d-flex align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="mb-0"><i class="bi bi-journal-bookmark me-2"></i>Library</h4>
+        <span class="ms-2 qa-muted-small">Imported from commit <span class="qa-key-text">d3e86cd</span> on 26 December 2026, 11:05 UTC · 129 cases</span>
+        <div class="ms-auto d-flex gap-2">
+          <a class="btn btn-outline-secondary btn-sm" href="#s04"><i class="bi bi-diagram-3"></i> Test objects</a>
+          <a class="btn btn-outline-secondary btn-sm" href="#s04"><i class="bi bi-list-ol"></i> Shared procedures</a>
+          <a class="btn btn-outline-secondary btn-sm" href="#s04"><i class="bi bi-person-badge"></i> Test data</a>
+          <a class="btn btn-primary btn-sm" href="#s07"><i class="bi bi-cloud-download"></i> Import</a>
+        </div>
+      </div>
+      <div class="tq-filter-bar d-flex align-items-center gap-2 flex-wrap">
+        <label for="libSearch" class="visually-hidden">Find cases</label>
+        <input type="text" class="form-control form-control-sm" id="libSearch" placeholder="Key, words of the title, test object or verified item" style="max-width: 360px;">
+        <label for="libPrio" class="visually-hidden">Priority</label>
+        <select class="form-select form-select-sm" id="libPrio" style="width: auto;"><option>Every priority</option><option>Critical</option><option>High</option><option>Normal</option><option>Low</option></select>
+        <button class="btn btn-primary btn-sm" type="button"><i class="bi bi-search"></i> Find</button>
+      </div>
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-collection"></i> Inbound groups</h5><span class="qa-muted-small">9 books · 129 cases</span></div>
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Book</th><th class="text-end">Critical</th><th class="text-end">High</th><th class="text-end">Normal</th><th class="text-end">Low</th><th class="text-end pe-3">Cases</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-01</span> The conventions of the groups books</td><td class="text-end">-</td><td class="text-end">-</td><td class="text-end">-</td><td class="text-end">-</td><td class="text-end pe-3">0</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-10</span> The inbound groups list and the schedule</td><td class="text-end">0</td><td class="text-end">5</td><td class="text-end">10</td><td class="text-end">1</td><td class="text-end pe-3">16</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-11</span> The group summary, the quotation and the booking from a group</td><td class="text-end">8</td><td class="text-end">12</td><td class="text-end">6</td><td class="text-end">1</td><td class="text-end pe-3">27</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-12</span> The passengers of a group</td><td class="text-end">1</td><td class="text-end">6</td><td class="text-end">11</td><td class="text-end">0</td><td class="text-end pe-3">18</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-13</span> The accommodation of a group</td><td class="text-end">2</td><td class="text-end">4</td><td class="text-end">7</td><td class="text-end">1</td><td class="text-end pe-3">14</td></tr>
+                <tr class="table-active"><td class="ps-3"><a href="#s05"><span class="qa-key-text">TB-14</span> The rooms of a hotel booking and the rooming list</a></td><td class="text-end">2</td><td class="text-end">7</td><td class="text-end">4</td><td class="text-end">0</td><td class="text-end pe-3">13</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-15</span> The activities of a group</td><td class="text-end">1</td><td class="text-end">8</td><td class="text-end">7</td><td class="text-end">0</td><td class="text-end pe-3">16</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-16</span> The transport of a group</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">6</td><td class="text-end">0</td><td class="text-end pe-3">9</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TB-18</span> Access and tenant isolation in groups</td><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">0</td><td class="text-end pe-3">16</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="mock-screen" id="s05">
+  <div class="mock-label"><span class="mock-no">Screen 5</span><span class="mock-title">A book: TB-14</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/library/books/TB-14</code> · Built in slice 2</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s04"><i class="bi bi-journal-bookmark"></i> Library</a></li><li class="breadcrumb-item">Inbound groups</li><li class="breadcrumb-item active" aria-current="page">TB-14</li></ol></nav>
+      <div class="d-flex align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="mb-0"><i class="bi bi-book me-2"></i>TB-14 The rooms of a hotel booking and the rooming list</h4>
+        <div class="ms-auto"><a class="btn btn-primary btn-sm" href="#s09"><i class="bi bi-play-circle"></i> Test this book</a></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-file-text"></i> The book</h5></div>
+            <div class="content-card-body qa-wrap">
+              <p>This book is for the tester who checks the page <strong>Rooming List</strong> (<code>groups-rooming.html</code>) of the admin portal: adding, editing and deleting the rooms of a hotel booking, <strong>Auto-Add</strong>, and assigning passengers to rooms. Read <a href="#s05">TB-01</a> first.</p>
+              <p>The hotel bookings themselves are in TB-13, including the booking's rates as the defaults of new rooms (TC-13-14). The amounts of rooms in the financial summary, counted per room per night, are in TB-11. Copying a rooming list from one hotel to another exists only for outbound groups and comes in wave 2. The refusals of roles and of the other tenant are in TB-18.</p>
+              <h6 class="mt-3">The common preconditions</h6>
+              <p class="mb-0">Unless a case says otherwise, <code>GRP-AGENT</code> made the group of the case with SP-05, filled it with six passengers with SP-06, and added a booking of <code>TQA Hotel Marina</code> for the group's dates with steps 1 and 2 of SP-07, pressing <strong>Cancel</strong> in <strong>Set Up Rooms</strong>. The booking has no room yet. SP-06 names the passengers <code>Ada Testone</code>, <code>Ben Testtwo</code> and <code>Passenger 3</code> to <code>Passenger 6</code>.</p>
+              <button class="btn btn-link btn-sm px-0 mt-2" type="button" aria-expanded="false">Show what the page shows</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-ul"></i> The cases</h5><span class="qa-muted-small">13</span></div>
+            <div class="content-card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-sm align-middle mb-0">
+                  <thead class="table-light"><tr><th class="ps-3">Case</th><th>Priority</th><th class="pe-3">Test objects</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ps-3"><span class="qa-key-text">TC-14-01</span> A room is added by hand and keeps every field</td><td><span class="badge bg-danger">Critical</span></td><td class="pe-3">TO-14</td></tr>
+                    <tr><td class="ps-3"><span class="qa-key-text">TC-14-02</span> The room type proposes the capacity, and rooms are numbered in sequence</td><td><span class="badge bg-info text-dark">Normal</span></td><td class="pe-3">TO-14</td></tr>
+                    <tr><td class="ps-3"><span class="qa-key-text">TC-14-03</span> Auto-Add creates the rooms that the unassigned passengers need</td><td><span class="badge bg-warning text-dark">High</span></td><td class="pe-3">TO-14</td></tr>
+                    <tr class="table-active"><td class="ps-3"><a href="#s06"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</a></td><td><span class="badge bg-danger">Critical</span></td><td class="pe-3">TO-14, TO-12</td></tr>
+                    <tr><td class="ps-3"><span class="qa-key-text">TC-14-05</span> A room takes no more passengers than its capacity and extra bed, negative</td><td><span class="badge bg-warning text-dark">High</span></td><td class="pe-3">TO-14</td></tr>
+                    <tr><td class="ps-3"><span class="qa-key-text">TC-14-06</span> A passenger is in at most one room of a hotel, even from two windows, negative</td><td><span class="badge bg-warning text-dark">High</span></td><td class="pe-3">TO-14</td></tr>
+                    <tr><td colspan="3" class="ps-3 py-2"><button class="btn btn-link btn-sm p-0" type="button">Show the other 7 cases</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="mock-screen" id="s06">
+  <div class="mock-label"><span class="mock-no">Screen 6</span><span class="mock-title">A case: TC-14-04</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/library/cases/TC-14-04</code> · Built in slice 2, results from slice 4</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s04"><i class="bi bi-journal-bookmark"></i> Library</a></li><li class="breadcrumb-item"><a href="#s05">TB-14</a></li><li class="breadcrumb-item active" aria-current="page">TC-14-04</li></ol></nav>
+      <div class="d-flex align-items-center mb-1 flex-wrap gap-2">
+        <h4 class="mb-0"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</h4>
+      </div>
+      <div class="mb-3 d-flex gap-2 flex-wrap align-items-center"><span class="badge bg-danger">Critical</span><span class="badge bg-light text-dark border">TO-14 Rooming</span><span class="badge bg-light text-dark border">TO-12 Passengers</span><span class="qa-muted-small">Version 2 of 2 · Uses GRP-AGENT, SP-02, SP-05, SP-06, SP-07</span></div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="content-card">
+            <div class="content-card-body qa-wrap">
+              <p><strong>Verifies</strong> REQ-ROOM-002 and REQ-ROOM-005: the user sees the unassigned passengers, assigns them to a room, the room's count follows, and the count of passengers without a room is shown.</p>
+              <h6>Preconditions</h6>
+              <ol><li>The common preconditions of this book, for the group <code>{group_name}</code>.</li><li>The tester is signed in as <code>GRP-AGENT</code>, on <strong>Rooming List</strong> of <code>TQA Hotel Marina</code> in <code>{group_name}</code>.</li></ol>
+              <h6>Test data</h6>
+              <table class="table table-sm"><thead class="table-light"><tr><th>Name</th><th>Kind</th><th>Value or explanation</th></tr></thead><tbody><tr><td><code>group_name</code></td><td>new</td><td><code>QA TC-14-04 &lt;date of the run&gt;</code>.</td></tr></tbody></table>
+              <h6>Steps</h6>
+              <table class="table table-sm align-top">
+                <thead class="table-light"><tr><th>#</th><th>Action</th><th>Expected result</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Create two <strong>Double</strong> rooms with <strong>Auto-Add</strong>, setting <strong>Number of Rooms</strong> to <code>2</code>.</td><td>Two cards, <code>0/2</code> each.</td></tr>
+                  <tr><td>2</td><td>Press <strong>Assign Passenger</strong> in <code>Room #1</code>.</td><td>The dialog <strong>Assign Passenger</strong> lists the six passengers: <code>Ada Testone</code>, <code>Ben Testtwo</code> and <code>Passenger 3</code> to <code>Passenger 6</code>.</td></tr>
+                  <tr><td>3</td><td>Click <code>Ada Testone</code>.</td><td>The notice <code>Passenger assigned</code> shows. <code>Ada Testone</code> leaves the list of the dialog, which stays open. Behind it, the card of <code>Room #1</code> shows <code>Ada Testone</code> and the badge <code>1/2</code>, and the header reads <code>1/6 passengers assigned</code>.</td></tr>
+                  <tr><td>4</td><td>Click <code>Ben Testtwo</code>, and press <strong>Close</strong>.</td><td>The card shows both names and the badge <code>2/2</code>. Its button <strong>Assign Passenger</strong> is gone. The header reads <code>2/6 passengers assigned</code>.</td></tr>
+                  <tr><td colspan="3"><button class="btn btn-link btn-sm p-0" type="button">Show steps 5 to 7</button></td></tr>
+                </tbody>
+              </table>
+              <h6>Postconditions</h6>
+              <ol class="mb-0"><li>The status of <code>{group_name}</code> is set to Cancelled with <strong>Edit</strong> on its card.</li></ol>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-clipboard-data"></i> Last results</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Environment</th><th class="pe-3">Latest test</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3">AWS testing</td><td class="pe-3"><span class="badge bg-primary">Being tested</span> <span class="qa-muted-small">since 26 December 2026 · version 2 · API 645</span></td></tr>
+                  <tr><td class="ps-3">Lab</td><td class="pe-3"><span class="badge bg-danger">Failed</span> <span class="qa-muted-small">26 December 2026 · version 2 · API 652 · TQA-17</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-bug"></i> Tickets</h5></div>
+            <div class="content-card-body">
+              <div class="d-flex justify-content-between"><span><span class="qa-key-text">TQA-17</span> <span class="badge bg-danger">Critical</span></span><span class="badge bg-primary">In Progress</span></div>
+              <div class="small">TC-14-04 step 3: The header stays at 0/6 passengers assigned after the first assignment</div>
+              <div class="qa-muted-small mt-1">Read from YouTrack at 14:17 UTC.</div>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-clock-history"></i> Versions</h5></div>
+            <div class="content-card-body">
+              <div class="mb-2"><strong>Version 2</strong> · commit <span class="qa-key-text">a746a49</span> · 26 December 2026<div class="small">Step 2 names the six passengers of SP-06.</div></div>
+              <div><strong>Version 1</strong> · commit <span class="qa-key-text">cfbfe6b</span> · 13 December 2026<div class="small">First version.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="mock-screen" id="s07">
+  <div class="mock-label"><span class="mock-no">Screen 7</span><span class="mock-title">Import</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/library/import</code> · Built in slice 2, the version move in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s04"><i class="bi bi-journal-bookmark"></i> Library</a></li><li class="breadcrumb-item active" aria-current="page">Import</li></ol></nav>
+      <div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-cloud-download me-2"></i>Import</h4></div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-archive"></i> Copies of the library</h5><span class="qa-muted-small">From <code>qa-books/</code></span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Commit</th><th>Copied</th><th>State</th><th class="text-end pe-3">Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3"><span class="qa-key-text">f41b2c7</span></td><td>26 December 2026, 13:58 UTC</td><td><span class="badge bg-secondary">Not imported</span></td><td class="text-end pe-3"><button class="btn btn-sm btn-primary" type="button">Import</button></td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">d3e86cd</span></td><td>26 December 2026, 11:02 UTC</td><td><span class="badge bg-success">Imported</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s07">Report</a></td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">a746a49</span></td><td>24 December 2026, 09:40 UTC</td><td><span class="badge bg-success">Imported</span></td><td class="text-end pe-3"><a class="btn btn-sm btn-outline-primary" href="#s07">Report</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-file-earmark-check"></i> Report of the import of d3e86cd</h5></div>
+            <div class="content-card-body">
+              <p class="mb-2">Imported by Mira Kovač on 26 December 2026, 11:05 UTC. 9 books, 129 cases.</p>
+              <ul class="mb-0"><li>2 cases changed and got a new version: TC-14-04, TC-12-06.</li><li>No case is new and none was withdrawn.</li><li>31 lines of 2 test runs moved to the newer versions. 1 test in progress updated when it continued.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="content-card border border-warning">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-exclamation-triangle"></i> Import f41b2c7?</h5></div>
+            <div class="content-card-body">
+              <p>The copy changes 3 cases: TC-13-05, TC-14-06 and TC-14-13.</p>
+              <p>Running and draft test runs follow the newest version of a case until it is tested:</p>
+              <ul><li>6 lines of 2 test runs move to the newer versions now.</li><li>1 test in progress moves when its tester continues it. Its kept results stay.</li><li>Closed tests and closed runs do not change.</li></ul>
+              <div class="d-flex gap-2"><button class="btn btn-success" type="button"><i class="bi bi-check-lg"></i> Import</button><button class="btn btn-outline-secondary" type="button">Cancel</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">The confirmation on the right appears after pressing Import (VER-001). It is shown open here.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="mock-screen" id="s08">
+  <div class="mock-label"><span class="mock-no">Screen 8</span><span class="mock-title">Test runs</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs</code> · Built in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item active" aria-current="page"><i class="bi bi-kanban"></i> Test runs</li></ol></nav>
+      <div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-kanban me-2"></i>Test runs</h4><div class="ms-auto"><a class="btn btn-primary btn-sm" href="#s09"><i class="bi bi-plus-lg"></i> New test run</a></div></div>
+      <div class="tq-filter-bar d-flex align-items-center gap-2 flex-wrap">
+        <label for="runEnv" class="visually-hidden">Environment</label>
+        <select class="form-select form-select-sm" id="runEnv" style="width: auto;"><option>Every environment</option><option>Lab</option><option>AWS testing</option></select>
+        <label for="runState" class="visually-hidden">State</label>
+        <select class="form-select form-select-sm" id="runState" style="width: auto;"><option>Running, draft and closed in the last 30 days</option><option>Every closed run</option></select>
+        <button class="btn btn-primary btn-sm" type="button"><i class="bi bi-funnel"></i> Show</button>
+      </div>
+      <div class="content-card">
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Test run</th><th>Environment</th><th>State</th><th style="min-width: 260px;">Progress</th><th>Exit criteria</th><th class="pe-3">Dates</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><a href="#s13">Inbound groups, first AWS pass</a><div class="qa-muted-small">Run 41 · TQ-118</div></td><td>AWS testing</td><td><span class="badge bg-primary">Running</span></td>
+                  <td><div class="progress qa-progress" role="img" aria-label="21 passed, 3 failed, 2 blocked, 4 being tested, 16 not started"><div class="progress-bar bg-success" style="width:45.6%"></div><div class="progress-bar bg-danger" style="width:6.5%"></div><div class="progress-bar bg-warning" style="width:4.4%"></div><div class="progress-bar bg-primary" style="width:8.7%"></div></div><div class="qa-muted-small">21 passed · 3 failed · 2 blocked · 4 being tested · 16 not started</div></td>
+                  <td><span class="badge bg-warning text-dark">1 of 4 met</span></td><td class="pe-3">Started 21 December 2026</td></tr>
+                <tr><td class="ps-3">Inbound groups, lab sweep 26.12<div class="qa-muted-small">Run 40 · tested by lab-runner</div></td><td>Lab</td><td><span class="badge bg-primary">Running</span></td>
+                  <td><div class="progress qa-progress" role="img" aria-label="118 passed, 4 failed, 3 blocked, 4 not started"><div class="progress-bar bg-success" style="width:91.5%"></div><div class="progress-bar bg-danger" style="width:3.1%"></div><div class="progress-bar bg-warning" style="width:2.3%"></div></div><div class="qa-muted-small">118 passed · 4 failed · 3 blocked · 4 not started</div></td>
+                  <td><span class="badge bg-warning text-dark">2 of 3 met</span></td><td class="pe-3">Started 26 December 2026</td></tr>
+                <tr><td class="ps-3"><a href="#s09">Inbound groups, transport and activities</a><div class="qa-muted-small">Run 42</div></td><td>AWS testing</td><td><span class="badge bg-secondary">Draft</span></td><td class="qa-muted-small">31 cases, not started</td><td><span class="badge bg-light text-dark border">4 chosen</span></td><td class="pe-3">Planned 2 January 2027</td></tr>
+                <tr><td class="ps-3">Rooming fix retest<div class="qa-muted-small">Run 39 · TQ-112</div></td><td>Lab</td><td><span class="badge bg-dark">Closed</span></td>
+                  <td><div class="progress qa-progress" role="img" aria-label="13 passed"><div class="progress-bar bg-success" style="width:100%"></div></div><div class="qa-muted-small">13 passed</div></td>
+                  <td><span class="badge bg-success">4 of 4 met</span></td><td class="pe-3">Closed 19 December 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="mock-screen" id="s09">
+  <div class="mock-label"><span class="mock-no">Screen 9</span><span class="mock-title">New run, part 1: describe</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs/42/describe</code> · Built in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s08"><i class="bi bi-kanban"></i> Test runs</a></li><li class="breadcrumb-item active" aria-current="page">Run 42</li></ol></nav>
+      <div class="d-flex align-items-center mb-2 flex-wrap gap-2"><h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Inbound groups, transport and activities</h4><span class="badge bg-secondary">Draft</span>
+        <div class="ms-auto d-flex gap-2"><button class="btn btn-success" type="button"><i class="bi bi-check-lg"></i> Save and choose the cases</button></div></div>
+      <ol class="qa-parts mb-3" aria-label="Parts of a new run"><li class="current" aria-current="step">1 Describe</li><li class="">2 Choose the cases</li><li class="">3 Test data</li><li class="">4 Assign the testers</li></ol>
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-info-circle"></i> The run</h5></div>
+        <div class="content-card-body">
+          <div class="row g-3">
+            <div class="col-md-6"><label for="r42name" class="form-label">Name <span class="text-danger">*</span></label><input type="text" class="form-control" id="r42name" value="Inbound groups, transport and activities"></div>
+            <div class="col-md-3"><label for="r42env" class="form-label">Environment <span class="text-danger">*</span></label><select class="form-select" id="r42env"><option>AWS testing</option><option>Lab</option></select></div>
+            <div class="col-md-3"><label for="r42start" class="form-label">Planned start</label><input type="text" class="form-control" id="r42start" value="2 January 2027"></div>
+            <div class="col-md-3"><label for="r42ticket" class="form-label">Change ticket</label><input type="text" class="form-control" id="r42ticket" value="TQ-118"><div class="form-text">Such as TQ-118 or TLINQ-175.</div></div>
+            <div class="col-md-9"><label class="form-label d-block" for="r42evidence">Evidence</label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="r42evidence"><label class="form-check-label" for="r42evidence">A passed step needs a file too</label></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-flag"></i> Exit criteria</h5></div>
+        <div class="content-card-body">
+          <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="r42c1" checked><label class="form-check-label" for="r42c1">Every Critical case passed.</label></div>
+          <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="r42c2" checked><label class="form-check-label" for="r42c2">Every High case ran.</label></div>
+          <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="r42c3" checked><label class="form-check-label" for="r42c3">No open ticket of priority Show-stopper or Critical.</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="r42c4" checked><label class="form-check-label" for="r42c4">No step is blocked because an environment is down.</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">No field for builds: the portal reads the builds of the environment and records them on every save (BLD-001 to BLD-003). No field for a release, while TQPro names none.</p>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="mock-screen" id="s10">
+  <div class="mock-label"><span class="mock-no">Screen 10</span><span class="mock-title">New run, part 2: choose the cases</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs/42/cases</code> · Built in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s08"><i class="bi bi-kanban"></i> Test runs</a></li><li class="breadcrumb-item active" aria-current="page">Run 42</li></ol></nav>
+      <div class="d-flex align-items-center mb-2 flex-wrap gap-2"><h4 class="mb-0"><i class="bi bi-list-check me-2"></i>Inbound groups, transport and activities</h4><span class="badge bg-secondary">Draft</span>
+        <div class="ms-auto d-flex gap-2"><a class="btn btn-outline-secondary" href="#s09">Back</a><a class="btn btn-success" href="#s11"><i class="bi bi-arrow-right"></i> The test data</a></div></div>
+      <ol class="qa-parts mb-3" aria-label="Parts of a new run"><li class="done">1 Describe</li><li class="current" aria-current="step">2 Choose the cases</li><li class="">3 Test data</li><li class="">4 Assign the testers</li></ol>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-collection"></i> Sources</h5><span class="qa-muted-small">31 cases in the run</span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Source</th><th class="text-end">Added</th><th class="text-end">Already in the run</th><th class="text-end pe-3">Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3">Book TB-15.</td><td class="text-end">16</td><td class="text-end">0</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-danger" type="button" title="Remove this source"><i class="bi bi-x-lg"></i></button></td></tr>
+                  <tr><td class="ps-3">Book TB-16.</td><td class="text-end">9</td><td class="text-end">0</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-danger" type="button" title="Remove this source"><i class="bi bi-x-lg"></i></button></td></tr>
+                  <tr><td class="ps-3">Test object TO-04, named in TQ-118. Critical and High only.</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-danger" type="button" title="Remove this source"><i class="bi bi-x-lg"></i></button></td></tr>
+                  <tr><td class="ps-3">Failed and blocked cases of run 40 (Lab).</td><td class="text-end">4</td><td class="text-end">3</td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-danger" type="button" title="Remove this source"><i class="bi bi-x-lg"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-plus-circle"></i> Add a source</h5></div>
+            <div class="content-card-body">
+              <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link" type="button" role="tab">A book</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link active" type="button" role="tab" aria-selected="true">A test object</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" type="button" role="tab">Single cases</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" type="button" role="tab">An earlier run</button></li>
+              </ul>
+              <div class="mb-3"><label for="srcTo" class="form-label">Test object <span class="text-danger">*</span></label><select class="form-select" id="srcTo"><option>TO-16 Transport</option><option>TO-15 Activities</option><option>TO-04 Master data lookups</option></select></div>
+              <div class="mb-3"><label class="form-label d-block">Priorities</label>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="srcP1" checked><label class="form-check-label" for="srcP1">Critical</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="srcP2" checked><label class="form-check-label" for="srcP2">High</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="srcP3"><label class="form-check-label" for="srcP3">Normal</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="srcP4"><label class="form-check-label" for="srcP4">Low</label></div>
+              </div>
+              <div class="mb-3"><label for="srcWhy" class="form-label">Named in</label><input type="text" class="form-control" id="srcWhy" value="TQ-118"></div>
+              <button class="btn btn-primary" type="button"><i class="bi bi-plus-lg"></i> Add the source</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="mock-screen" id="s11">
+  <div class="mock-label"><span class="mock-no">Screen 11</span><span class="mock-title">New run, part 3: the test data</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs/42/test-data</code> · Built in slice 6</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s08"><i class="bi bi-kanban"></i> Test runs</a></li><li class="breadcrumb-item active" aria-current="page">Run 42</li></ol></nav>
+      <div class="d-flex align-items-center mb-2 flex-wrap gap-2"><h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>Inbound groups, transport and activities</h4><span class="badge bg-secondary">Draft</span>
+        <div class="ms-auto d-flex gap-2"><a class="btn btn-outline-secondary" href="#s10">Back</a><a class="btn btn-success" href="#s12"><i class="bi bi-arrow-right"></i> Assign the testers</a></div></div>
+      <ol class="qa-parts mb-3" aria-label="Parts of a new run"><li class="done">1 Describe</li><li class="done">2 Choose the cases</li><li class="current" aria-current="step">3 Test data</li><li class="">4 Assign the testers</li></ol>
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-badge"></i> Test accounts of the run on AWS testing</h5><span class="qa-muted-small">4 accounts · 3 testers</span></div>
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Account</th><th>Cases</th><th>Lina Haddad</th><th>Omar Siddiqui</th><th>Petra Novak</th><th class="pe-3">Prepared by</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TQA-ALPHA</span><div class="qa-muted-small">tenant · the main test tenant</div></td><td>31</td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-success">Ready</span></td><td class="pe-3 qa-muted-small">-</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">GRP-AGENT</span><div class="qa-muted-small">user, agent, in TQA-ALPHA</div></td><td>29</td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-warning text-dark">Not set</span></td>
+                  <td class="pe-3"><label for="prepAgent" class="visually-hidden">Prepared by</label><div class="d-flex gap-2"><select class="form-select form-select-sm" id="prepAgent" style="width:auto"><option>Mira Kovač</option><option>Lina Haddad</option><option>Omar Siddiqui</option></select><input class="form-control form-control-sm" aria-label="Note to the preparer" value="Create Petra's agent in tqa-alpha with SP-03."></div></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">GRP-MANAGER</span><div class="qa-muted-small">user, manager, in TQA-ALPHA</div></td><td>1</td><td><span class="badge bg-secondary">Not needed</span></td><td><span class="badge bg-warning text-dark">Not set</span></td><td><span class="badge bg-secondary">Not needed</span></td>
+                  <td class="pe-3"><button class="btn btn-sm btn-outline-primary" type="button">Name a preparer</button></td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">ALPHA-ADMIN</span><div class="qa-muted-small">user, admin, in TQA-ALPHA</div></td><td>2</td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-success">Ready</span></td><td><span class="badge bg-success">Ready</span></td><td class="pe-3 qa-muted-small">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="qa-muted-small">The cases make their groups themselves, such as <code>QA TC-15-01 &lt;date of the run&gt;</code>: those values are new for each run and need nothing here.</p>
+    </div>
+  </div>
+  <p class="mock-note">The columns of testers fill once part 4 assigns cases; the screen shows the run after assignment. "Not needed" means none of that tester's cases uses the account.</p>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="mock-screen" id="s12">
+  <div class="mock-label"><span class="mock-no">Screen 12</span><span class="mock-title">New run, part 4: assign the testers</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs/42/assign</code> · Built in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s08"><i class="bi bi-kanban"></i> Test runs</a></li><li class="breadcrumb-item active" aria-current="page">Run 42</li></ol></nav>
+      <div class="d-flex align-items-center mb-2 flex-wrap gap-2"><h4 class="mb-0"><i class="bi bi-people me-2"></i>Inbound groups, transport and activities</h4><span class="badge bg-secondary">Draft</span>
+        <div class="ms-auto d-flex gap-2"><a class="btn btn-outline-secondary" href="#s11">Back</a><button class="btn btn-success" type="button"><i class="bi bi-play-fill"></i> Start the run</button></div></div>
+      <ol class="qa-parts mb-3" aria-label="Parts of a new run"><li class="done">1 Describe</li><li class="done">2 Choose the cases</li><li class="done">3 Test data</li><li class="current" aria-current="step">4 Assign the testers</li></ol>
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-people"></i> Testers</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Share</th><th>Tester</th><th class="text-end">Cases</th><th class="text-end pe-3">Steps</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3"><input class="form-check-input" type="checkbox" checked aria-label="Share with Lina Haddad"></td><td>Lina Haddad</td><td class="text-end">10</td><td class="text-end pe-3">74</td></tr>
+                  <tr><td class="ps-3"><input class="form-check-input" type="checkbox" checked aria-label="Share with Omar Siddiqui"></td><td>Omar Siddiqui</td><td class="text-end">11</td><td class="text-end pe-3">72</td></tr>
+                  <tr><td class="ps-3"><input class="form-check-input" type="checkbox" checked aria-label="Share with Petra Novak"></td><td>Petra Novak</td><td class="text-end">10</td><td class="text-end pe-3">71</td></tr>
+                  <tr><td class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Share with Mira Kovač"></td><td>Mira Kovač</td><td class="text-end">0</td><td class="text-end pe-3">0</td></tr>
+                </tbody>
+              </table>
+              <div class="p-3 border-top"><button class="btn btn-primary btn-sm" type="button"><i class="bi bi-shuffle"></i> Share the free cases between the ticked testers</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="tq-filter-bar d-flex align-items-center gap-2 flex-wrap">
+            <span class="small fw-semibold">Give</span>
+            <label for="asWhat" class="visually-hidden">What to give</label>
+            <select class="form-select form-select-sm" id="asWhat" style="width:auto"><option>the chosen cases</option><option>the whole run</option><option>a whole book</option></select>
+            <span class="small fw-semibold">to</span>
+            <label for="asWho" class="visually-hidden">Tester</label>
+            <select class="form-select form-select-sm" id="asWho" style="width:auto"><option>Omar Siddiqui</option><option>Lina Haddad</option><option>Petra Novak</option><option>Mira Kovač</option></select>
+            <button class="btn btn-primary btn-sm" type="button">Give</button>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-ol"></i> Cases in the order of work</h5><span class="qa-muted-small">0 free</span></div>
+            <div class="content-card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-sm align-middle mb-0">
+                  <thead class="table-light"><tr><th class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Choose every case"></th><th>Case</th><th>Priority</th><th class="text-end">Steps</th><th class="pe-3">Tester</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Choose TC-15-01"></td><td><span class="qa-key-text">TC-15-01</span> An activity is added from the catalogue and keeps every field</td><td><span class="badge bg-danger">Critical</span></td><td class="text-end">8</td><td class="pe-3">Lina Haddad</td></tr>
+                    <tr><td class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Choose TC-16-01"></td><td><span class="qa-key-text">TC-16-01</span> A transport is added with a supplier of the CRM and keeps every field</td><td><span class="badge bg-danger">Critical</span></td><td class="text-end">7</td><td class="pe-3">Omar Siddiqui</td></tr>
+                    <tr><td class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Choose TC-14-04"></td><td><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned<div class="qa-muted-small">Failed and blocked cases of run 40 (Lab).</div></td><td><span class="badge bg-danger">Critical</span></td><td class="text-end">7</td><td class="pe-3">Petra Novak</td></tr>
+                    <tr><td class="ps-3"><input class="form-check-input" type="checkbox" aria-label="Choose TC-15-03"></td><td><span class="qa-key-text">TC-15-03</span> The activity dialog offers the variant and the guide of the requirement</td><td><span class="badge bg-warning text-dark">High</span></td><td class="text-end">6</td><td class="pe-3">Lina Haddad</td></tr>
+                    <tr><td colspan="5" class="ps-3 py-2"><button class="btn btn-link btn-sm p-0" type="button">Show the other 27 cases</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="mock-screen" id="s13">
+  <div class="mock-label"><span class="mock-no">Screen 13</span><span class="mock-title">A test run</span><span class="mock-meta">Shown to Mira Kovač, test lead · <code>/test-runs/41</code> · Built in slice 3, tickets in slice 7, exports in slice 8</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Mira Kovač</span><span class="badge bg-light text-dark">Test lead</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-next-card">
+        <div class="flex-grow-1">
+          <div class="qa-next-label">Needs you</div>
+          <div class="qa-next-text">TC-18-09 is blocked in Prepare: Petra Novak has no value for GRP-AGENT-2</div>
+          <div class="qa-next-sub">Lina Haddad prepares the account since yesterday. Blocked 3 hours ago.</div>
+        </div>
+        <a class="btn btn-next" href="#s11">Open the test data</a>
+      </div>
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s08"><i class="bi bi-kanban"></i> Test runs</a></li><li class="breadcrumb-item active" aria-current="page">Run 41</li></ol></nav>
+      <div class="d-flex align-items-center mb-1 flex-wrap gap-2">
+        <h4 class="mb-0"><i class="bi bi-kanban me-2"></i>Inbound groups, first AWS pass</h4><span class="badge bg-primary">Running</span>
+        <div class="ms-auto d-flex gap-2 flex-wrap">
+          <a class="btn btn-outline-primary btn-sm" href="#s12"><i class="bi bi-people"></i> Assign testers</a>
+          <a class="btn btn-outline-primary btn-sm" href="#s11"><i class="bi bi-person-badge"></i> Test data</a>
+          <button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-file-earmark-pdf"></i> Export PDF</button>
+          <button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-file-earmark-spreadsheet"></i> Export xlsx</button>
+          <button class="btn btn-outline-danger btn-sm" type="button"><i class="bi bi-stop-circle"></i> Close the run</button>
+        </div>
+      </div>
+      <p class="qa-muted-small mb-3">AWS testing · builds now: API 646, admin portal 212 · change ticket TQ-118 · started 21 December 2026 by Mira Kovač · 46 cases · 1 test in progress moves to a newer version when it continues</p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md"><div class="tq-kpi-card success"><div class="kpi-value">21</div><div class="kpi-label">Passed</div></div></div>
+        <div class="col-6 col-md"><div class="tq-kpi-card danger"><div class="kpi-value">3</div><div class="kpi-label">Failed</div></div></div>
+        <div class="col-6 col-md"><div class="tq-kpi-card warning"><div class="kpi-value">2</div><div class="kpi-label">Blocked</div></div></div>
+        <div class="col-6 col-md"><div class="tq-kpi-card primary"><div class="kpi-value">4</div><div class="kpi-label">Being tested</div></div></div>
+        <div class="col-6 col-md"><div class="tq-kpi-card secondary"><div class="kpi-value">16</div><div class="kpi-label">Not started</div></div></div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-flag"></i> Exit criteria</h5><span class="badge bg-warning text-dark">1 of 4 met</span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0">
+                <tbody>
+                  <tr><td class="ps-3"><i class="bi bi-x-circle text-danger"></i></td><td>Every Critical case passed.</td><td class="pe-3 qa-muted-small">2 of 5 passed.</td></tr>
+                  <tr><td class="ps-3"><i class="bi bi-x-circle text-danger"></i></td><td>Every High case ran.</td><td class="pe-3 qa-muted-small">11 of 18 ran.</td></tr>
+                  <tr><td class="ps-3"><i class="bi bi-x-circle text-danger"></i></td><td>No open ticket of priority Show-stopper or Critical.</td><td class="pe-3 qa-muted-small">TQA-19 open.</td></tr>
+                  <tr><td class="ps-3"><i class="bi bi-check-circle text-success"></i></td><td>No step is blocked because an environment is down.</td><td class="pe-3 qa-muted-small">None.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-bug"></i> Tickets</h5><span class="qa-muted-small">Read from YouTrack at 14:17 UTC</span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Ticket</th><th>Priority</th><th>State</th><th class="pe-3">Covers</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3"><span class="qa-key-text">TQA-19</span></td><td><span class="badge bg-danger">Critical</span></td><td><span class="badge bg-secondary">Open</span></td><td class="pe-3">TC-12-01 step 5</td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">TQA-14</span></td><td><span class="badge bg-warning text-dark">Major</span></td><td><span class="badge bg-info text-dark">Deployed in AWS-T</span></td><td class="pe-3">TC-12-11 step 4</td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">TQA-20</span></td><td><span class="badge bg-info text-dark">Normal</span></td><td><span class="badge bg-light text-dark border">Submitted</span></td><td class="pe-3">TC-13-09 step 2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-slash-circle"></i> Blocked</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0"><tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-18-09</span> Prepare</td><td>Test data is missing.</td><td class="pe-3">Petra Novak</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-12-12</span> steps 3 to 6</td><td>An earlier step failed.</td><td class="pe-3">Petra Novak</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-send"></i> Sent steps</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0"><tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-12-15</span> steps 2 to 4</td><td>With Omar Siddiqui, sent by Petra Novak</td><td class="pe-3">1 day</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-people"></i> Testers</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Tester</th><th class="text-end">Cases</th><th class="text-end">Steps done</th><th class="text-end pe-3">Time</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3">Lina Haddad</td><td class="text-end">13</td><td class="text-end">23 of 92</td><td class="text-end pe-3">2 hours 40 minutes</td></tr>
+                  <tr><td class="ps-3">Petra Novak</td><td class="text-end">17</td><td class="text-end">61 of 118</td><td class="text-end pe-3">5 hours 5 minutes</td></tr>
+                  <tr><td class="ps-3">Omar Siddiqui</td><td class="text-end">16</td><td class="text-end">70 of 104</td><td class="text-end pe-3">5 hours 50 minutes</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-eraser"></i> Clean-up notes</h5></div>
+            <div class="content-card-body small"><span class="qa-key-text">TC-12-08</span> · Lina Haddad: The group <code>QA TC-12-08 23 December 2026</code> could not be set to Cancelled: its Edit button does nothing. Please cancel it in the database.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-ol"></i> Cases in the order of work</h5><span class="qa-muted-small">46</span></div>
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Case</th><th>Priority</th><th>Tester</th><th>Result</th><th class="text-end">Tests</th><th class="pe-3">Version</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-12-01</span> A new passenger keeps every field after a reload</td><td><span class="badge bg-danger">Critical</span></td><td>Omar Siddiqui</td><td><span class="badge bg-danger">Failed</span></td><td class="text-end">1</td><td class="pe-3">1</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-13-01</span> A hotel booking is added from the hotel master and keeps every field</td><td><span class="badge bg-danger">Critical</span></td><td>Petra Novak</td><td><span class="badge bg-success">Passed</span></td><td class="text-end">1</td><td class="pe-3">1</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-01</span> A room is added by hand and keeps every field</td><td><span class="badge bg-danger">Critical</span></td><td>Lina Haddad</td><td><span class="badge bg-success">Passed</span></td><td class="text-end">1</td><td class="pe-3">1</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</td><td><span class="badge bg-danger">Critical</span></td><td>Lina Haddad</td><td><span class="badge bg-primary">Being tested</span></td><td class="text-end">1</td><td class="pe-3">2</td></tr>
+                <tr><td class="ps-3"><span class="qa-key-text">TC-12-11</span> Passengers are imported from an Excel file</td><td><span class="badge bg-warning text-dark">High</span></td><td>Lina Haddad</td><td><span class="badge bg-danger">Failed</span> <span class="qa-muted-small">retest waits</span></td><td class="text-end">1</td><td class="pe-3">1</td></tr>
+                <tr><td colspan="6" class="ps-3 py-2"><button class="btn btn-link btn-sm p-0" type="button">Show the other 41 cases</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">The order of work puts Critical first. TC-13-11, the fifth Critical case, has no tester yet and shows among the other cases.</p>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="mock-screen" id="s14">
+  <div class="mock-label"><span class="mock-no">Screen 14</span><span class="mock-title">My test data</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/test-runs/41/my-test-data</code> · Built in slice 6</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s01"><i class="bi bi-house"></i> My work</a></li><li class="breadcrumb-item">Inbound groups, first AWS pass</li><li class="breadcrumb-item active" aria-current="page">My test data</li></ol></nav>
+      <div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>My test data on AWS testing</h4></div>
+      <div class="qa-now mb-3">Fill in the value of each account you test with. Values are kept for every run on AWS testing.</div>
+      <div class="content-card">
+        <div class="content-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead class="table-light"><tr><th class="ps-3">Account</th><th>What it is</th><th>How it is made</th><th style="min-width: 260px;">My value</th><th class="pe-3">Cases</th></tr></thead>
+              <tbody>
+                <tr><td class="ps-3"><span class="qa-key-text">TQA-ALPHA</span></td><td>The main test tenant, code <code>tqa-alpha</code>.</td><td class="qa-muted-small">SP-01 with the code <code>tqa-alpha</code>, then SP-04.</td><td><span class="qa-key-text">tqa-alpha</span> <span class="badge bg-success">Ready</span><div class="qa-muted-small">Shared by the run</div></td><td class="pe-3">13</td></tr>
+                <tr><td class="ps-3"><label for="tdAgent" class="qa-key-text">GRP-AGENT</label></td><td>The main person of the groups cases, role <code>agent</code>.</td><td class="qa-muted-small"><code>ALPHA-ADMIN</code> runs SP-03 with the role <code>agent</code>.</td><td><input type="text" class="form-control form-control-sm" id="tdAgent" value="lina.agent"><div class="qa-muted-small">Saved 21 December 2026</div></td><td class="pe-3">12</td></tr>
+                <tr><td class="ps-3"><label for="tdAdmin" class="qa-key-text">ALPHA-ADMIN</label></td><td>The first administrator of <code>TQA-ALPHA</code>.</td><td class="qa-muted-small">Made by SP-01, from the mail to the administrator's mailbox.</td><td><input type="text" class="form-control form-control-sm" id="tdAdmin" value="alpha.admin"><div class="qa-muted-small">Saved 21 December 2026</div></td><td class="pe-3">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="qa-muted-small"><i class="bi bi-shield-lock"></i> Write the user name only. A password is never kept here: you keep it to yourself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 15 -->
+<section class="mock-screen" id="s15">
+  <div class="mock-label"><span class="mock-no">Screen 15</span><span class="mock-title">A test: Prepare</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/tests/3107/prepare</code> · Built in slice 4, test data in slice 6</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header"><div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212 · case 2 of 13</div><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><span class="fw-semibold"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</span><span class="badge bg-danger">Critical</span></div><div class="qa-muted-small">Book TB-14 · TO-14 Rooming, TO-12 Passengers · verifies REQ-ROOM-002 and REQ-ROOM-005</div><ol class="qa-parts mb-0" aria-label="Parts of the test"><li class="current" aria-current="step">Prepare</li><li class="">Steps</li><li class="">Clean up</li><li class="">Close</li></ol></div>
+      <div class="qa-now mb-3">Tick each precondition when it holds, then press Start step 1.</div>
+      <div class="row g-3">
+        <div class="col-lg-2"><nav class="qa-rail" aria-label="Parts and steps"><a href="#s16" class="current" aria-current="step"><span class="qa-dot "></span>Prepare</a><a href="#s16"><span class="qa-dot "></span>Step 1</a><a href="#s16"><span class="qa-dot "></span>Step 2</a><a href="#s16"><span class="qa-dot "></span>Step 3</a><a href="#s16"><span class="qa-dot "></span>Step 4</a><a href="#s16"><span class="qa-dot "></span>Step 5</a><a href="#s16"><span class="qa-dot "></span>Step 6</a><a href="#s16"><span class="qa-dot "></span>Step 7</a><a href="#s16"><span class="qa-dot "></span>Clean up</a></nav></div>
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-clipboard-check"></i> Preconditions</h5></div>
+            <div class="content-card-body qa-wrap">
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pc1" checked><label class="form-check-label" for="pc1">The common preconditions of this book, for the group <code>QA TC-14-04 26 December 2026</code>.</label></div>
+              <div class="qa-earlier mb-3 ms-4">Unless a case says otherwise, <code>GRP-AGENT</code> made the group of the case with SP-05, filled it with six passengers with SP-06, and added a booking of <code>TQA Hotel Marina</code> for the group's dates with steps 1 and 2 of SP-07, pressing <strong>Cancel</strong> in <strong>Set Up Rooms</strong>. The booking has no room yet. SP-06 names the passengers <code>Ada Testone</code>, <code>Ben Testtwo</code> and <code>Passenger 3</code> to <code>Passenger 6</code>. <a href="#s15">Open SP-05, SP-06 and SP-07</a></div>
+              <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="pc2"><label class="form-check-label" for="pc2">The tester is signed in as <code>GRP-AGENT</code>, on <strong>Rooming List</strong> of <code>TQA Hotel Marina</code> in <code>QA TC-14-04 26 December 2026</code>.</label></div>
+              <div class="row g-2 mb-3">
+                <div class="col-md-7"><label for="pBrowser" class="form-label">Browser</label><input type="text" class="form-control form-control-sm" id="pBrowser" value="Firefox 146 on Windows 11"><div class="form-text">Read from your browser. Change it if it is wrong.</div></div>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-success" type="button" disabled><i class="bi bi-play-fill"></i> Start step 1</button>
+                <button class="btn btn-outline-secondary" type="button"><i class="bi bi-send"></i> I cannot do this part</button>
+                <button class="btn btn-outline-warning" type="button"><i class="bi bi-slash-circle"></i> A precondition does not hold</button>
+              </div>
+              <div class="qa-muted-small mt-2">Start step 1 opens once both boxes are ticked.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3"><div class="content-card"><div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-badge"></i> Test data</h5></div><div class="content-card-body small"><div class="mb-2"><span class="qa-key-text">GRP-AGENT</span> <span class="badge bg-success">Ready</span><div>lina.agent <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy lina.agent"><i class="bi bi-copy"></i></button></div><div class="qa-muted-small">User, agent, in TQA-ALPHA</div></div><div class="mb-2"><span class="qa-key-text">group_name</span> <span class="badge bg-light text-dark border">New</span><div>QA TC-14-04 26 December 2026 <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy the group name"><i class="bi bi-copy"></i></button></div></div><div class="qa-muted-small">Admin portal: <a href="#s16">admin.tqa-alpha.test.tripqlub.example</a></div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">TQPro has no feature flags, so Prepare has no Flags panel. "A precondition does not hold" asks for one of four reasons: a precondition was lost, the environment is down, test data is missing, or no access (EXE-013).</p>
+</section>
+
+<!-- ============================================================ 16 -->
+<section class="mock-screen" id="s16">
+  <div class="mock-label"><span class="mock-no">Screen 16</span><span class="mock-title">A test: a step</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/tests/3107/steps/3</code> · Built in slice 4, files in slice 5</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header"><div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212 · case 2 of 13</div><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><span class="fw-semibold"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</span><span class="badge bg-danger">Critical</span></div><div class="qa-muted-small">Book TB-14 · TO-14 Rooming, TO-12 Passengers · verifies REQ-ROOM-002 and REQ-ROOM-005</div><ol class="qa-parts mb-0" aria-label="Parts of the test"><li class="done">Prepare</li><li class="current" aria-current="step">Steps</li><li class="">Clean up</li><li class="">Close</li></ol></div>
+      <div class="qa-now mb-3">Do the action of step 3 and compare what you see with the expected result. Then press P, F, B or N.</div>
+      <div class="row g-3">
+        <div class="col-lg-2"><nav class="qa-rail" aria-label="Parts and steps"><a href="#s16"><span class="qa-dot passed"></span>Prepare</a><a href="#s16"><span class="qa-dot passed"></span>Step 1</a><a href="#s16"><span class="qa-dot passed"></span>Step 2</a><a href="#s16" class="current" aria-current="step"><span class="qa-dot "></span>Step 3</a><a href="#s16"><span class="qa-dot "></span>Step 4</a><a href="#s16"><span class="qa-dot "></span>Step 5</a><a href="#s16"><span class="qa-dot "></span>Step 6</a><a href="#s16"><span class="qa-dot "></span>Step 7</a><a href="#s16"><span class="qa-dot "></span>Clean up</a></nav></div>
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-3-circle"></i> Step 3 of 7</h5><span class="badge bg-secondary">Not run</span></div>
+            <div class="content-card-body qa-wrap">
+              <div class="qa-step-label mb-1">Action</div>
+              <div class="qa-step-text mb-3">Click <code>Ada Testone</code> <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy Ada Testone"><i class="bi bi-copy"></i></button>.</div>
+              <div class="qa-step-label mb-1">Expected result</div>
+              <div class="qa-step-text mb-3">The notice <code>Passenger assigned</code> <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy"><i class="bi bi-copy"></i></button> shows. <code>Ada Testone</code> leaves the list of the dialog, which stays open. Behind it, the card of <code>Room #1</code> shows <code>Ada Testone</code> and the badge <code>1/2</code>, and the header reads <code>1/6 passengers assigned</code> <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy"><i class="bi bi-copy"></i></button>.</div>
+              <div class="d-flex gap-2 flex-wrap qa-keys mb-3">
+                <button class="btn btn-outline-success" type="button"><span class="qa-key">P</span>Passed</button>
+                <button class="btn btn-outline-danger" type="button"><span class="qa-key">F</span>Failed</button>
+                <button class="btn btn-outline-warning" type="button"><span class="qa-key">B</span>Blocked</button>
+                <button class="btn btn-outline-secondary" type="button"><span class="qa-key">N</span>Not applicable</button>
+              </div>
+              <div class="mb-3"><label for="s3saw" class="form-label">What you saw</label><textarea class="form-control" id="s3saw" rows="2" placeholder="Needed for Failed and Blocked"></textarea></div>
+              <div class="mb-3"><label for="s3note" class="form-label">Note</label><input type="text" class="form-control" id="s3note"></div>
+              <div class="form-label">Files</div>
+              <div class="border rounded p-2 mb-2 bg-light">
+                <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="s3confirm"><label class="form-check-label" for="s3confirm">My files show no password, no token and no customer data. Asked once in this test.</label></div>
+              </div>
+              <div class="qa-drop"><i class="bi bi-image"></i> Paste a screenshot with Ctrl+V, drop a file here, or <a href="#s16">choose a file</a>. Up to 50 MB.</div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-send"></i> I cannot do this step</button>
+                <span class="qa-muted-small"><i class="bi bi-check2"></i> Saved at 14:19 UTC · Enter opens step 4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3"><div class="content-card"><div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-badge"></i> Test data</h5></div><div class="content-card-body small"><div class="mb-2"><span class="qa-key-text">GRP-AGENT</span> <span class="badge bg-success">Ready</span><div>lina.agent <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy lina.agent"><i class="bi bi-copy"></i></button></div><div class="qa-muted-small">User, agent, in TQA-ALPHA</div></div><div class="mb-2"><span class="qa-key-text">group_name</span> <span class="badge bg-light text-dark border">New</span><div>QA TC-14-04 26 December 2026 <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy the group name"><i class="bi bi-copy"></i></button></div></div><div class="qa-muted-small">Admin portal: <a href="#s16">admin.tqa-alpha.test.tripqlub.example</a></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 17 -->
+<section class="mock-screen" id="s17">
+  <div class="mock-label"><span class="mock-no">Screen 17</span><span class="mock-title">A test: after a failed step</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/tests/3107/steps/3</code> · Built in slice 4, the ticket panel in slice 7</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header"><div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212 · case 2 of 13</div><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><span class="fw-semibold"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</span><span class="badge bg-danger">Critical</span></div><div class="qa-muted-small">Book TB-14 · TO-14 Rooming, TO-12 Passengers · verifies REQ-ROOM-002 and REQ-ROOM-005</div><ol class="qa-parts mb-0" aria-label="Parts of the test"><li class="done">Prepare</li><li class="current" aria-current="step">Steps</li><li class="">Clean up</li><li class="">Close</li></ol></div>
+      <div class="qa-now failed mb-3">Step 3 failed. Create a ticket, add the fault to an open ticket, or decide later. Then continue with step 4, or block the steps that are left.</div>
+      <div class="row g-3">
+        <div class="col-lg-2"><nav class="qa-rail" aria-label="Parts and steps"><a href="#s16"><span class="qa-dot passed"></span>Prepare</a><a href="#s16"><span class="qa-dot passed"></span>Step 1</a><a href="#s16"><span class="qa-dot passed"></span>Step 2</a><a href="#s16" class="current" aria-current="step"><span class="qa-dot failed"></span>Step 3</a><a href="#s16"><span class="qa-dot "></span>Step 4</a><a href="#s16"><span class="qa-dot "></span>Step 5</a><a href="#s16"><span class="qa-dot "></span>Step 6</a><a href="#s16"><span class="qa-dot "></span>Step 7</a><a href="#s16"><span class="qa-dot "></span>Clean up</a></nav></div>
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-3-circle"></i> Step 3 of 7</h5><span class="badge bg-danger">Failed</span></div>
+            <div class="content-card-body qa-wrap">
+              <div class="qa-step-label mb-1">Expected result</div>
+              <div class="mb-3">The notice <code>Passenger assigned</code> shows. <code>Ada Testone</code> leaves the list of the dialog, which stays open. Behind it, the card of <code>Room #1</code> shows <code>Ada Testone</code> and the badge <code>1/2</code>, and the header reads <code>1/6 passengers assigned</code>.</div>
+              <div class="mb-3"><label for="f3saw" class="form-label">What you saw</label><textarea class="form-control" id="f3saw" rows="3">The notice and the card are right: Room #1 shows Ada Testone and 1/2. The header still reads 0/6 passengers assigned. After a reload it reads 1/6.</textarea></div>
+              <div class="form-label">Files</div>
+              <div class="qa-file mb-2"><span class="qa-thumb"><i class="bi bi-image"></i></span><span class="flex-grow-1 small">step-3-header.png · 184 KB</span><button class="btn btn-sm btn-outline-danger" type="button" title="Remove the file"><i class="bi bi-trash"></i></button></div>
+              <div class="qa-drop py-2 small">Paste, drop or <a href="#s17">choose</a> another file.</div>
+              <div class="d-flex gap-2 mt-3 flex-wrap">
+                <button class="btn btn-primary" type="button"><i class="bi bi-arrow-right"></i> Continue with step 4</button>
+                <button class="btn btn-outline-warning" type="button"><i class="bi bi-slash-circle"></i> Block steps 4 to 7</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="content-card border border-danger-subtle">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-bug"></i> Ticket for step 3</h5></div>
+            <div class="content-card-body">
+              <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" type="button" role="tab" aria-selected="true">Create</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" type="button" role="tab">Add to open</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" type="button" role="tab">Later</button></li>
+              </ul>
+              <div class="alert alert-info py-2 small">TQA-17 already covers TC-14-04 step 3, found on Lab. If this is the same fault, use <strong>Add to open</strong>.</div>
+              <div class="mb-2"><label for="tkSum" class="form-label">Summary <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="tkSum" value="TC-14-04 step 3: The header stays at 0/6 passengers assigned after the first assignment"></div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label for="tkType" class="form-label">Type</label><select class="form-select form-select-sm" id="tkType"><option>Bug</option><option>Cosmetics</option><option>Usability Improvement</option><option>Performance Improvement</option><option>Exception</option></select></div>
+                <div class="col-6"><label for="tkPrio" class="form-label">Priority</label><select class="form-select form-select-sm" id="tkPrio"><option>Critical</option><option>Show-stopper</option><option>Major</option><option>Normal</option><option>Minor</option></select></div>
+                <div class="col-6"><label for="tkSub" class="form-label">Subsystem</label><select class="form-select form-select-sm" id="tkSub"><option>web-adm</option><option>tqpro-api</option><option>tqpro-app</option></select></div>
+                <div class="col-6"><label for="tkEnv" class="form-label">Environment</label><input class="form-control form-control-sm" id="tkEnv" value="AWS Testing" readonly></div>
+              </div>
+              <div class="qa-muted-small mb-2">Test Case <span class="qa-key-text">TC-14-04</span> · Test Run "Inbound groups, first AWS pass" · goes to the triage person · project TQA</div>
+              <button class="btn btn-link btn-sm px-0" type="button" aria-expanded="false">Show the description</button>
+              <div class="d-flex gap-2 mt-2"><button class="btn btn-danger" type="button"><i class="bi bi-send"></i> Create the ticket</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">The description has six parts: what happens, what should happen, where (environment, builds, run, browser and the test accounts), how to reproduce, the files, and the case (TKT-012). It opens folded. Wrong test case is not offered: the triage sets it (TKT-002).</p>
+</section>
+
+<!-- ============================================================ 18 -->
+<section class="mock-screen" id="s18">
+  <div class="mock-label"><span class="mock-no">Screen 18</span><span class="mock-title">A test: the case and the builds changed</span><span class="mock-meta">Shown to Omar Siddiqui, tester · <code>/tests/3090/steps/2</code> · Built in slice 4, the notices in slice 3</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">9</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Omar Siddiqui</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header"><div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212 · case 9 of 16</div><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><span class="fw-semibold"><span class="qa-key-text">TC-12-06</span> Autofill makes placeholders for the passengers still missing</span><span class="badge bg-info text-dark">Normal</span></div><div class="qa-muted-small">Book TB-12 · TO-12 Passengers · verifies REQ-PAX-002</div><ol class="qa-parts mb-0" aria-label="Parts of the test"><li class="done">Prepare</li><li class="current" aria-current="step">Steps</li><li class="">Clean up</li><li class="">Close</li></ol></div>
+      <div class="alert alert-warning d-flex gap-2 align-items-start mb-2"><i class="bi bi-arrow-repeat fs-5"></i><div><strong>The builds of AWS testing changed while this test is open:</strong> API 645 → 646 at 14:02 UTC. Steps saved from now record build 646. A step saved in the first minute is marked "build uncertain".</div></div>
+      <div class="alert alert-info d-flex gap-2 align-items-start mb-3"><i class="bi bi-journal-arrow-up fs-5"></i><div><strong>This case changed since you started (version 1 → version 2): step 2 changed.</strong> Your result for step 1 is kept. Test step 2 again.</div></div>
+      <div class="qa-now mb-3">Do the action of step 2 and compare what you see with the expected result. Then press P, F, B or N.</div>
+      <div class="row g-3">
+        <div class="col-lg-2">
+          <nav class="qa-rail" aria-label="Parts and steps">
+            <a href="#s18"><span class="qa-dot passed"></span>Prepare</a>
+            <a href="#s18"><span class="qa-dot passed"></span>Step 1</a>
+            <a href="#s18" class="current"><span class="qa-dot"></span>Step 2 <span class="badge bg-info text-dark ms-auto">Changed</span></a>
+            <a href="#s18"><span class="qa-dot"></span>Step 3</a>
+            <a href="#s18"><span class="qa-dot"></span>Step 4</a>
+            <a href="#s18"><span class="qa-dot"></span>Clean up</a>
+          </nav>
+        </div>
+        <div class="col-lg-7">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-2-circle"></i> Step 2 of 4</h5><span class="badge bg-secondary">Not run</span></div>
+            <div class="content-card-body qa-wrap">
+              <div class="qa-step-label mb-1">Action</div>
+              <div class="qa-step-text mb-3">Press <strong>Autofill</strong>.</div>
+              <div class="qa-step-label mb-1">Expected result</div>
+              <div class="qa-step-text mb-3">The dialog <strong>Autofill Passengers</strong> shows <strong>Number of Passengers</strong> <code>4</code> <button class="btn btn-outline-secondary qa-copy" type="button" title="Copy 4"><i class="bi bi-copy"></i></button>, the group size less the passengers already there.</div>
+              <div class="qa-earlier mb-3"><strong>Your earlier result, on version 1:</strong> Passed at 13:41 UTC on API 645. Version 1 expected the dialog to open without a number.</div>
+              <div class="d-flex gap-2 flex-wrap qa-keys">
+                <button class="btn btn-outline-success" type="button"><span class="qa-key">P</span>Passed</button>
+                <button class="btn btn-outline-danger" type="button"><span class="qa-key">F</span>Failed</button>
+                <button class="btn btn-outline-warning" type="button"><span class="qa-key">B</span>Blocked</button>
+                <button class="btn btn-outline-secondary" type="button"><span class="qa-key">N</span>Not applicable</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-badge"></i> Test data</h5></div>
+            <div class="content-card-body small">
+              <div class="mb-2"><span class="qa-key-text">GRP-AGENT</span><div>omar.agent</div></div>
+              <div><span class="qa-key-text">group_name</span><div>QA TC-12-06 26 December 2026</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">TQPro has no "Take the newer versions" button: a test in progress moves to the newest version when its tester continues, and this notice says what changed (VER-005). The banner of the builds is BLD-005.</p>
+</section>
+
+<!-- ============================================================ 19 -->
+<section class="mock-screen" id="s19">
+  <div class="mock-label"><span class="mock-no">Screen 19</span><span class="mock-title">A test: clean up and close</span><span class="mock-meta">Shown to Lina Haddad, tester · <code>/tests/3101/clean-up</code> · Built in slice 4</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">14</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Lina Haddad</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header"><div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212 · case 1 of 13</div><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><span class="fw-semibold"><span class="qa-key-text">TC-14-01</span> A room is added by hand and keeps every field</span><span class="badge bg-danger">Critical</span></div><div class="qa-muted-small">Book TB-14 · TO-14 Rooming · verifies REQ-ROOM-001</div><ol class="qa-parts mb-0" aria-label="Parts of the test"><li class="done">Prepare</li><li class="done">Steps</li><li class="current" aria-current="step">Clean up</li><li class="">Close</li></ol></div>
+      <div class="qa-now mb-3">Undo what the case changed and tick the postcondition. Then press Close the case.</div>
+      <div class="row g-3">
+        <div class="col-lg-2">
+          <nav class="qa-rail" aria-label="Parts and steps">
+            <a href="#s19"><span class="qa-dot passed"></span>Prepare</a>
+            <a href="#s19"><span class="qa-dot passed"></span>Step 1</a>
+            <a href="#s19"><span class="qa-dot passed"></span>Step 2</a>
+            <a href="#s19"><span class="qa-dot passed"></span>Step 3</a>
+            <a href="#s19"><span class="qa-dot passed"></span>Step 4</a>
+            <a href="#s19"><span class="qa-dot passed"></span>Step 5</a>
+            <a href="#s19" class="current"><span class="qa-dot"></span>Clean up</a>
+          </nav>
+        </div>
+        <div class="col-lg-6">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-eraser"></i> Postconditions</h5></div>
+            <div class="content-card-body">
+              <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="cu1" checked><label class="form-check-label" for="cu1">The status of <code>QA TC-14-01 26 December 2026</code> is set to Cancelled with <strong>Edit</strong> on its card.</label></div>
+              <div class="mb-3"><label for="cuNote" class="form-label">Note to the test lead</label><textarea class="form-control" id="cuNote" rows="2" placeholder="Only if something could not be undone"></textarea></div>
+              <div class="d-flex gap-2 flex-wrap"><button class="btn btn-success" type="button"><i class="bi bi-check2-circle"></i> Close the case</button><button class="btn btn-outline-secondary" type="button"><i class="bi bi-send"></i> I cannot do this part</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="qa-muted-small mb-2">After Close the case:</div>
+          <div class="qa-next-card">
+            <div class="flex-grow-1">
+              <div class="qa-next-label">TC-14-01 passed · your next case</div>
+              <div class="qa-next-text">TC-14-04 Passengers are assigned to a room and leave the list of unassigned</div>
+              <div class="qa-next-sub">Critical · 7 steps</div>
+            </div>
+            <a class="btn btn-next" href="#s15">Start</a>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-stopwatch"></i> Time on this test</h5></div>
+            <div class="content-card-body small">Lina Haddad: 14 minutes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">If a step lacks what its status needs, Close names it, such as "Step 3 is Failed and holds no file." (EXE-072).</p>
+</section>
+
+<!-- ============================================================ 20 -->
+<section class="mock-screen" id="s20">
+  <div class="mock-label"><span class="mock-no">Screen 20</span><span class="mock-title">Steps sent to me</span><span class="mock-meta">Shown to Omar Siddiqui, tester · <code>/sent-steps/58</code> · Built in slice 4</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s01">My work <span class="badge rounded-pill qa-count">9</span></a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Omar Siddiqui</span><span class="badge bg-light text-dark">Tester</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#s01"><i class="bi bi-house"></i> My work</a></li><li class="breadcrumb-item active" aria-current="page">Steps sent to me</li></ol></nav>
+      <div class="qa-test-header">
+        <div class="qa-muted-small">Inbound groups, first AWS pass · AWS testing · builds now: API 646, admin portal 212</div>
+        <div class="fw-semibold"><span class="qa-key-text">TC-12-15</span> Passport numbers are encrypted in the database</div>
+        <div class="small mt-1"><i class="bi bi-send"></i> Petra Novak sent you steps 2 to 4 yesterday at 16:40 UTC: "Step 3 runs SP-11 in the tenant database. I have no database access. Steps 2 and 4 belong with it."</div>
+      </div>
+      <div class="qa-now mb-3">Do steps 2 to 4 in order, then press Send the steps back.</div>
+      <div class="row g-3">
+        <div class="col-lg-9">
+          <div class="content-card">
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-top mb-0">
+                <thead class="table-light"><tr><th class="ps-3">#</th><th>Action</th><th>Expected result</th><th class="pe-3" style="min-width: 170px;">Result</th></tr></thead>
+                <tbody>
+                  <tr class="text-muted"><td class="ps-3">1</td><td>As <code>GRP-AGENT</code>, open <strong>Group Passengers</strong> of <code>QA TC-12-15 25 December 2026</code> and read the address.</td><td>Write down the number after <code>groupId=</code> as <code>48213</code>.</td><td class="pe-3"><span class="badge bg-success">Passed</span> <span class="qa-muted-small">by Petra</span></td></tr>
+                  <tr><td class="ps-3">2</td><td>Add the passenger <code>Test Crypto</code> with <strong>Passport Number</strong> <code>TQA000501</code>.</td><td>The row shows <code>TQA000501</code>.</td><td class="pe-3"><span class="badge bg-success">Passed</span></td></tr>
+                  <tr class="table-active"><td class="ps-3">3</td><td>Run SP-11 for the tenant <code>tqa-alpha</code> and the group <code>48213</code>.</td><td>The row of <code>Test Crypto</code> has a <code>passportnum</code> that is not <code>TQA000501</code> and does not contain it.</td><td class="pe-3"><div class="btn-group btn-group-sm" role="group" aria-label="Status of step 3"><button class="btn btn-outline-success" type="button">P</button><button class="btn btn-outline-danger" type="button">F</button><button class="btn btn-outline-warning" type="button">B</button><button class="btn btn-outline-secondary" type="button">N</button></div></td></tr>
+                  <tr><td class="ps-3">4</td><td>Reload <strong>Group Passengers</strong>.</td><td>The row still shows <code>TQA000501</code>: the page reads it back decrypted.</td><td class="pe-3"><span class="badge bg-secondary">Not run</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="d-flex gap-2"><button class="btn btn-success" type="button" disabled><i class="bi bi-reply"></i> Send the steps back</button><button class="btn btn-outline-secondary" type="button">Give them back unexecuted</button></div>
+        </div>
+        <div class="col-lg-3">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-badge"></i> Test data</h5></div>
+            <div class="content-card-body small">
+              <div class="mb-2"><span class="qa-key-text">GRP-AGENT</span><div>petra.agent</div><div class="qa-muted-small">Petra's value: the steps run as her account.</div></div>
+              <div class="mb-2"><span class="qa-key-text">group_name</span><div>QA TC-12-15 25 December 2026</div></div>
+              <div><span class="qa-key-text">group_id</span><div>48213</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">Opening a step shows the full step page of screen 16, with its own files. The table is the overview of the sent steps.</p>
+</section>
+
+<!-- ============================================================ 21 -->
+<section class="mock-screen" id="s21">
+  <div class="mock-label"><span class="mock-no">Screen 21</span><span class="mock-title">A step at 390 pixels</span><span class="mock-meta">Shown to Lina Haddad, tester · Built in slice 4</span></div>
+  <div class="mock-frame narrow">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s02"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><div class="d-flex align-items-center gap-2"><span class="badge rounded-pill qa-count">14</span><button class="btn btn-outline-light btn-sm" type="button" aria-label="Menu for Lina Haddad"><i class="bi bi-list"></i></button></div></nav>
+    <div class="mock-body">
+      <div class="qa-test-header">
+        <div class="qa-muted-small">First AWS pass · AWS testing · API 646 · case 2 of 13</div>
+        <div class="fw-semibold small"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</div>
+        <div class="d-flex justify-content-between align-items-center mt-2"><span class="small">Steps · <strong>step 3 of 7</strong></span><button class="btn btn-sm btn-outline-secondary" type="button"><i class="bi bi-list"></i> Steps</button></div>
+      </div>
+      <div class="qa-now mb-2 small">Do the action of step 3 and compare. Then choose the result.</div>
+      <div class="content-card">
+        <div class="content-card-body qa-wrap">
+          <div class="qa-step-label">Action</div>
+          <div class="mb-2">Click <code>Ada Testone</code>.</div>
+          <div class="qa-step-label">Expected result</div>
+          <div class="mb-3 small">The notice <code>Passenger assigned</code> shows. <code>Ada Testone</code> leaves the list of the dialog, which stays open. Behind it, the card of <code>Room #1</code> shows <code>Ada Testone</code> and the badge <code>1/2</code>, and the header reads <code>1/6 passengers assigned</code>.</div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><button class="btn btn-outline-success w-100" type="button">Passed</button></div>
+            <div class="col-6"><button class="btn btn-outline-danger w-100" type="button">Failed</button></div>
+            <div class="col-6"><button class="btn btn-outline-warning w-100" type="button">Blocked</button></div>
+            <div class="col-6"><button class="btn btn-outline-secondary w-100" type="button">Not applicable</button></div>
+          </div>
+          <label for="nSaw" class="form-label">What you saw</label><textarea class="form-control mb-2" id="nSaw" rows="2"></textarea>
+          <div class="qa-drop small py-2"><i class="bi bi-camera"></i> Add a photo or a file</div>
+        </div>
+      </div>
+      <details class="content-card p-3 mb-3"><summary class="fw-semibold">Test data</summary><div class="small mt-2"><span class="qa-key-text">GRP-AGENT</span> lina.agent<br><span class="qa-key-text">group_name</span> QA TC-14-04 26 December 2026</div></details>
+    </div>
+  </div>
+  <p class="mock-note">The test data folds under the step (EXE-033). The keys P, F, B and N are not shown on a touch screen.</p>
+</section>
+
+<!-- ============================================================ 22 -->
+<section class="mock-screen" id="s22">
+  <div class="mock-label"><span class="mock-no">Screen 22</span><span class="mock-title">Readiness</span><span class="mock-meta">Shown to Daniel Reyes, viewer · <code>/readiness</code> · Built in slice 8</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Daniel Reyes</span><span class="badge bg-light text-dark">Viewer</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="d-flex align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Readiness</h4>
+        <div class="ms-auto d-flex align-items-center gap-2"><label for="rdRun" class="small fw-semibold mb-0">Test run</label><select class="form-select form-select-sm" id="rdRun" style="width:auto"><option>Inbound groups, first AWS pass · AWS testing</option><option>Inbound groups, lab sweep 26.12 · Lab</option><option>Rooming fix retest · Lab</option></select></div>
+      </div>
+      <p class="qa-muted-small">This page informs the product owner. It never says that a version is ready. Tickets read from YouTrack at 14:17 UTC.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4"><div class="tq-kpi-card danger"><div class="kpi-value">12</div><div class="kpi-label">Critical and High cases not passed on AWS testing</div></div></div>
+        <div class="col-md-4"><div class="tq-kpi-card warning"><div class="kpi-value">2</div><div class="kpi-label">The same cases not passed on Lab</div></div></div>
+        <div class="col-md-4"><div class="tq-kpi-card warning"><div class="kpi-value">1 of 4</div><div class="kpi-label">Exit criteria met</div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-bug"></i> Open tickets</h5></div>
+            <div class="content-card-body p-0">
+              <table class="table table-sm align-middle mb-0"><tbody>
+                <tr><td class="ps-3"><span class="badge bg-danger">Show-stopper</span></td><td class="text-end pe-3">0</td></tr>
+                <tr><td class="ps-3"><span class="badge bg-danger">Critical</span></td><td class="text-end pe-3">1 · <span class="qa-key-text">TQA-19</span></td></tr>
+                <tr><td class="ps-3"><span class="badge bg-warning text-dark">Major</span></td><td class="text-end pe-3">1 · <span class="qa-key-text">TQA-14</span></td></tr>
+                <tr><td class="ps-3"><span class="badge bg-info text-dark">Normal</span></td><td class="text-end pe-3">1 · <span class="qa-key-text">TQA-20</span></td></tr>
+                <tr><td class="ps-3"><span class="badge bg-secondary">Minor</span></td><td class="text-end pe-3">0</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-exclamation-diamond"></i> Critical and High cases not passed</h5><span class="qa-muted-small">12</span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Case</th><th>Priority</th><th>AWS testing</th><th class="pe-3">Lab</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3"><span class="qa-key-text">TC-12-01</span> A new passenger keeps every field after a reload</td><td><span class="badge bg-danger">Critical</span></td><td class="text-nowrap"><span class="badge bg-danger">Failed</span> TQA-19</td><td class="pe-3"><span class="badge bg-success">Passed</span></td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">TC-14-04</span> Passengers are assigned to a room and leave the list of unassigned</td><td><span class="badge bg-danger">Critical</span></td><td><span class="badge bg-primary">Being tested</span></td><td class="pe-3 text-nowrap"><span class="badge bg-danger">Failed</span> TQA-17</td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">TC-13-11</span> A cancelled booking leaves the totals, the quotation and the schedule</td><td><span class="badge bg-danger">Critical</span></td><td><span class="badge bg-secondary">Not started</span></td><td class="pe-3"><span class="badge bg-success">Passed</span></td></tr>
+                  <tr><td class="ps-3"><span class="qa-key-text">TC-12-11</span> Passengers are imported from an Excel file</td><td><span class="badge bg-warning text-dark">High</span></td><td class="text-nowrap"><span class="badge bg-danger">Failed</span> TQA-14</td><td class="pe-3 text-nowrap"><span class="badge bg-danger">Failed</span> TQA-14</td></tr>
+                  <tr><td colspan="4" class="ps-3 py-2"><button class="btn btn-link btn-sm p-0" type="button">Show the other 8 cases</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">TQPro names no release, so the page opens on the newest test run on AWS testing, with a dropdown for the others, and the top bar says Readiness in place of Releases. On Lab, a case counts as passed when its latest test on Lab passed (REP-024).</p>
+</section>
+
+<!-- ============================================================ 23 -->
+<section class="mock-screen" id="s23">
+  <div class="mock-label"><span class="mock-no">Screen 23</span><span class="mock-title">Members and audit</span><span class="mock-meta">Shown to Sara Ilić, administrator · <code>/members</code> · Built in slice 1</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s01">My work</a></li><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="#s23">Members and audit</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Sara Ilić</span><span class="badge bg-light text-dark">Administrator</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-people me-2"></i>Members and audit</h4></div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-people"></i> Members</h5><span class="qa-muted-small">6</span></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Member</th><th>Role</th><th>State</th><th class="pe-3">Last sign-in</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3">Sara Ilić<div class="qa-muted-small">sara.ilic</div></td><td><span class="badge bg-dark">Administrator</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 14:05 UTC</td></tr>
+                  <tr><td class="ps-3">Mira Kovač<div class="qa-muted-small">mira.kovac</div></td><td><span class="badge bg-primary">Test lead</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 08:12 UTC</td></tr>
+                  <tr><td class="ps-3">Lina Haddad<div class="qa-muted-small">lina.haddad</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 13:30 UTC</td></tr>
+                  <tr><td class="ps-3">Omar Siddiqui<div class="qa-muted-small">omar.siddiqui</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 12:58 UTC</td></tr>
+                  <tr><td class="ps-3">Petra Novak<div class="qa-muted-small">petra.novak</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">25 December 2026, 17:02 UTC</td></tr>
+                  <tr><td class="ps-3">Daniel Reyes<div class="qa-muted-small">daniel.reyes</div></td><td><span class="badge bg-secondary">Viewer</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">22 December 2026, 10:40 UTC</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-journal-text"></i> Audit</h5>
+              <label for="audWho" class="visually-hidden">Member</label><select class="form-select form-select-sm" id="audWho" style="width:auto"><option>Every member</option><option>Mira Kovač</option></select></div>
+            <div class="content-card-body p-0">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Time, UTC</th><th>Member</th><th class="pe-3">What happened</th></tr></thead>
+                <tbody>
+                  <tr><td class="ps-3 text-nowrap">26 December 2026, 11:05</td><td>Mira Kovač</td><td class="pe-3">Imported the library from commit <span class="qa-key-text">d3e86cd</span>.</td></tr>
+                  <tr><td class="ps-3 text-nowrap">26 December 2026, 10:51</td><td>Daniel Reyes</td><td class="pe-3">Was refused <code>/test-runs/42/assign</code>: needs the right Plan runs.</td></tr>
+                  <tr><td class="ps-3 text-nowrap">25 December 2026, 09:14</td><td>Mira Kovač</td><td class="pe-3">Reopened the test of <span class="qa-key-text">TC-12-08</span> in Inbound groups, first AWS pass.</td></tr>
+                  <tr><td class="ps-3 text-nowrap">22 December 2026, 10:40</td><td>Daniel Reyes</td><td class="pe-3">Signed in for the first time, as viewer.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="content-card">
+            <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-plus"></i> Add a member</h5></div>
+            <div class="content-card-body">
+              <p>The portal has no form to add a member. Write to the administrator of the sign-in service and name the group:</p>
+              <ul class="mb-2"><li><code>qa-testers</code> for a tester</li><li><code>qa-leads</code> for a test lead</li><li><code>qa-viewers</code> for a viewer</li><li><code>qa-admins</code> for an administrator</li></ul>
+              <p class="mb-0 qa-muted-small">The member appears here at the first sign-in. To disable an account, the same administrator disables it in the sign-in service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">TQPro has no external members, so the page shows no internal mark and no button to end the access of an external tester (IAM-052 to IAM-055).</p>
+</section>
+
+<!-- ============================================================ 24 -->
+<section class="mock-screen" id="s24">
+  <div class="mock-label"><span class="mock-no">Screen 24</span><span class="mock-title">Not allowed</span><span class="mock-meta">Shown to Daniel Reyes, viewer, who opened <code>/test-runs/42/assign</code> from a link · Built in slice 1</span></div>
+  <div class="mock-frame">
+    <nav class="navbar navbar-dark qa-topbar px-3" aria-label="Main"><a class="navbar-brand" href="#s01"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check"></i></span>QAPro</a><ul class="navbar-nav flex-row flex-wrap gap-3 me-auto ms-3"><li class="nav-item"><a class="nav-link" href="#s04">Library</a></li><li class="nav-item"><a class="nav-link" href="#s08">Test runs</a></li><li class="nav-item"><a class="nav-link" href="#s22">Readiness</a></li><li class="nav-item"><a class="nav-link" href="#s22">Reports</a></li><li class="nav-item"><a class="nav-link" href="#s03">How it works</a></li></ul><div class="d-flex align-items-center gap-2"><span class="qa-member">Daniel Reyes</span><span class="badge bg-light text-dark">Viewer</span><a class="btn btn-outline-light btn-sm ms-2" href="#s01"><i class="bi bi-box-arrow-right"></i> Sign out</a></div></nav>
+    <div class="mock-body">
+      <div class="content-card mx-auto" style="max-width: 640px;">
+        <div class="content-card-body">
+          <div class="tq-empty-state">
+            <i class="bi bi-shield-lock"></i>
+            <h5>You may not open this page</h5>
+            <p class="mb-1">Assigning testers needs the role test lead. You are a viewer.</p>
+            <p>If you need it, ask the test lead or the administrator of the portal.</p>
+            <a class="btn btn-primary" href="#s22">Open Readiness</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mock-note">The refusal is audited (screen 23). The top bar shows a viewer only the pages a viewer opens (IAM-045).</p>
+</section>
+
+<p class="qa-muted-small text-center mt-4">QAPro mockups, version 1 · 26 December 2026 · Bootstrap 5.3.3, Bootstrap Icons 1.11.3 and Inter, all under the licences in <code>assets/</code>.</p>
+</div>
+</body>
+</html>
