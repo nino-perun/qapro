@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My work{% endblock %}
+{% block content %}
+<div class="qa-next-card">
+  <div class="flex-grow-1">
+    <div class="qa-next-label">Your next step</div>
+    <div class="qa-next-text">Nothing waits for you yet</div>
+    <div class="qa-next-sub">When a test lead gives you a case, it shows here. Meanwhile, read how the portal works.</div>
+  </div>
+  <a class="btn btn-next btn-lg" href="/guide">How it works</a>
+</div>
+<div class="content-card">
+  <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-list-check" aria-hidden="true"></i> My cases</h5></div>
+  <div class="content-card-body">
+    <div class="tq-empty-state">
+      <i class="bi bi-inbox" aria-hidden="true"></i>
+      <p class="mb-0">You have no case to test.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

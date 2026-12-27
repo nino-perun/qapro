@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Members and audit{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 flex-wrap gap-2">
+  <h4 class="mb-0"><i class="bi bi-people me-2" aria-hidden="true"></i>Members and audit</h4>
+  {% if latest is not none %}<div class="ms-auto"><a class="btn btn-outline-primary btn-sm" href="/audit"><i class="bi bi-journal-text" aria-hidden="true"></i> Open the audit</a></div>{% endif %}
+</div>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-people" aria-hidden="true"></i> Members</h5><span class="qa-muted-small">{{ members | length }}</span></div>
+      <div class="content-card-body p-0">
+        {% if members %}
+        <div class="table-responsive">
+          <table class="table table-hover table-sm align-middle mb-0">
+            <thead class="table-light"><tr><th class="ps-3">Member</th><th>Role</th><th>State</th><th>Last sign-in</th><th class="text-end pe-3">Action</th></tr></thead>
+            <tbody>
+              {% for row in members %}
+              {% set m = row.member %}
+              <tr>
+                <td class="ps-3 qa-wrap">{{ m.display_name }}<div class="qa-muted-small">{{ m.user_name }}</div></td>
+                <td><span class="badge {{ {'administrator': 'bg-dark', 'test_lead': 'bg-primary', 'tester': 'bg-info text-dark', 'viewer': 'bg-secondary'}[m.role] }}">{{ m.role | role_label }}</span></td>
+                <td>
+                  {% if m.state == "active" %}<span class="badge bg-success">Active</span>
+                  {% else %}<span class="badge bg-danger">Access ended</span><div class="qa-muted-small">{{ m.ended_at | date }}{% if row.ended_by %} by {{ row.ended_by }}{% endif %}</div>{% endif %}
+                </td>
+                <td class="text-nowrap">{{ m.last_sign_in_at | time }}</td>
+                <td class="text-end pe-3">
+                  {% if row.can_end %}
+                  <button class="btn btn-sm btn-outline-danger" type="button" data-qa-post="/members/{{ m.id }}/end-access" data-qa-confirm="End the access of {{ m.display_name }}? Every session of theirs ends at once." data-qa-confirm-ok="End the access">End access</button>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="tq-empty-state"><i class="bi bi-people" aria-hidden="true"></i><p class="mb-0">Nobody has signed in yet.</p></div>
+        {% endif %}
+      </div>
+    </div>
+    {% if latest is not none %}
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-journal-text" aria-hidden="true"></i> Latest changes</h5><a class="small" href="/audit">Open the audit</a></div>
+      <div class="content-card-body p-0">
+        {% include "_audit_table.html" %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-plus" aria-hidden="true"></i> Add a member</h5></div>
+      <div class="content-card-body">
+        <p>The portal has no form to add a member. Write to the administrator of the sign-in service and name the group:</p>
+        <ul class="mb-2">
+          {% for role, group in groups %}<li><code>{{ group }}</code> for {{ "an" if role[0] in "aeiou" else "a" }} {{ role }}</li>{% endfor %}
+        </ul>
+        <p class="mb-0 qa-muted-small">The member appears here at the first sign-in. Ending the access here keeps the member's results. To disable the account itself, ask the administrator of the sign-in service.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

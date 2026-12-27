@@ -1208,14 +1208,14 @@
             <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-people"></i> Members</h5><span class="qa-muted-small">6</span></div>
             <div class="content-card-body p-0">
               <table class="table table-hover table-sm align-middle mb-0">
-                <thead class="table-light"><tr><th class="ps-3">Member</th><th>Role</th><th>State</th><th class="pe-3">Last sign-in</th></tr></thead>
+                <thead class="table-light"><tr><th class="ps-3">Member</th><th>Role</th><th>State</th><th>Last sign-in</th><th class="pe-3 text-end"><span class="visually-hidden">Actions</span></th></tr></thead>
                 <tbody>
-                  <tr><td class="ps-3">Sara Ilić<div class="qa-muted-small">sara.ilic</div></td><td><span class="badge bg-dark">Administrator</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 14:05 UTC</td></tr>
-                  <tr><td class="ps-3">Mira Kovač<div class="qa-muted-small">mira.kovac</div></td><td><span class="badge bg-primary">Test lead</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 08:12 UTC</td></tr>
-                  <tr><td class="ps-3">Lina Haddad<div class="qa-muted-small">lina.haddad</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 13:30 UTC</td></tr>
-                  <tr><td class="ps-3">Omar Siddiqui<div class="qa-muted-small">omar.siddiqui</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">26 December 2026, 12:58 UTC</td></tr>
-                  <tr><td class="ps-3">Petra Novak<div class="qa-muted-small">petra.novak</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">25 December 2026, 17:02 UTC</td></tr>
-                  <tr><td class="ps-3">Daniel Reyes<div class="qa-muted-small">daniel.reyes</div></td><td><span class="badge bg-secondary">Viewer</span></td><td><span class="badge bg-success">Active</span></td><td class="pe-3">22 December 2026, 10:40 UTC</td></tr>
+                  <tr><td class="ps-3">Sara Ilić<div class="qa-muted-small">sara.ilic</div></td><td><span class="badge bg-dark">Administrator</span></td><td><span class="badge bg-success">Active</span></td><td>26 December 2026, 14:05 UTC</td><td class="pe-3"></td></tr>
+                  <tr><td class="ps-3">Mira Kovač<div class="qa-muted-small">mira.kovac</div></td><td><span class="badge bg-primary">Test lead</span></td><td><span class="badge bg-success">Active</span></td><td>26 December 2026, 08:12 UTC</td><td class="pe-3"></td></tr>
+                  <tr><td class="ps-3">Lina Haddad<div class="qa-muted-small">lina.haddad</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td>26 December 2026, 13:30 UTC</td><td class="pe-3 text-end"><button type="button" class="btn btn-outline-danger btn-sm"><i class="bi bi-person-x"></i> End access</button></td></tr>
+                  <tr><td class="ps-3">Omar Siddiqui<div class="qa-muted-small">omar.siddiqui</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td>26 December 2026, 12:58 UTC</td><td class="pe-3 text-end"><button type="button" class="btn btn-outline-danger btn-sm"><i class="bi bi-person-x"></i> End access</button></td></tr>
+                  <tr><td class="ps-3">Petra Novak<div class="qa-muted-small">petra.novak</div></td><td><span class="badge bg-info text-dark">Tester</span></td><td><span class="badge bg-success">Active</span></td><td>25 December 2026, 17:02 UTC</td><td class="pe-3 text-end"><button type="button" class="btn btn-outline-danger btn-sm"><i class="bi bi-person-x"></i> End access</button></td></tr>
+                  <tr><td class="ps-3">Daniel Reyes<div class="qa-muted-small">daniel.reyes</div></td><td><span class="badge bg-secondary">Viewer</span></td><td><span class="badge bg-success">Active</span></td><td>22 December 2026, 10:40 UTC</td><td class="pe-3"></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1249,7 +1249,7 @@
       </div>
     </div>
   </div>
-  <p class="mock-note">TQPro has no external members, so the page shows no internal mark and no button to end the access of an external tester (IAM-052 to IAM-055).</p>
+  <p class="mock-note">TQPro has no external members, so the page shows no internal mark. A test lead or an administrator ends the access of any tester with End access, after a confirmation; every session of the tester ends at once (IAM-052 as changed for TQPro). Other roles change only in the sign-in service.</p>
 </section>
 
 <!-- ============================================================ 24 -->

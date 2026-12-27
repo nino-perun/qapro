@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="content-card mx-auto qa-signin">
+  <div class="content-card-body">
+    <div class="tq-empty-state">
+      <i class="bi bi-signpost" aria-hidden="true"></i>
+      <h5>{{ sentence }}</h5>
+      <a class="btn btn-primary mt-2" href="/">Open {{ portal_name }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

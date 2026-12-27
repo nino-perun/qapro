@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% if csrf_token %}<meta name="qapro-csrf" content="{{ csrf_token }}">{% endif %}
+<title>{% block title %}{{ portal_name }}{% endblock %} · {{ portal_name }}</title>
+<link rel="stylesheet" href="/static/bootstrap.min.css">
+<link rel="stylesheet" href="/static/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/static/qapro.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body class="qapro">
+{% if principal %}
+<nav class="navbar navbar-dark qa-topbar px-3 flex-wrap" aria-label="Main">
+  <a class="navbar-brand" href="/"><span class="qa-brand-mark"><i class="bi bi-clipboard2-check" aria-hidden="true"></i></span>{{ portal_name }}</a>
+  <button class="btn btn-outline-light btn-sm qa-menu-button ms-auto" type="button" aria-expanded="false" aria-controls="qaNavLinks" data-qa-menu>
+    <i class="bi bi-list" aria-hidden="true"></i><span class="visually-hidden">Menu</span>
+  </button>
+  <ul class="qa-nav-links navbar-nav me-auto" id="qaNavLinks">
+    {% for item in nav %}
+    <li class="nav-item"><a class="nav-link{% if item.key == active %} active{% endif %}"{% if item.key == active %} aria-current="page"{% endif %} href="{{ item.path }}">{{ item.label }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="d-flex align-items-center gap-2">
+    <span class="qa-member">{{ principal.name }}</span>
+    <span class="badge bg-light text-dark qa-member-badge">{{ principal.role | role_label }}</span>
+    <button class="btn btn-outline-light btn-sm ms-2" type="button" data-qa-sign-out><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button>
+  </div>
+</nav>
+{% endif %}
+<main class="qa-main">
+{% block content %}{% endblock %}
+</main>
+<div class="qa-toasts" role="status" aria-live="polite" data-qa-toasts></div>
+<dialog class="qa-dialog" data-qa-dialog aria-labelledby="qaDialogText">
+  <div class="p-4">
+    <p class="mb-3 fw-semibold" id="qaDialogText" data-qa-dialog-text></p>
+    <div class="d-flex justify-content-end gap-2">
+      <button class="btn btn-outline-secondary" type="button" data-qa-dialog-cancel>Cancel</button>
+      <button class="btn btn-danger" type="button" data-qa-dialog-ok></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
