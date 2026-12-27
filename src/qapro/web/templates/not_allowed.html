@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Not allowed{% endblock %}
+{% block content %}
+<div class="content-card mx-auto qa-signin">
+  <div class="content-card-body">
+    <div class="tq-empty-state">
+      <i class="bi bi-shield-lock" aria-hidden="true"></i>
+      <h5>You may not open this page</h5>
+      <p class="mb-1">{{ sentence }} You are {{ "an" if principal.role.value == "administrator" else "a" }} {{ (principal.role | role_label).lower() }}.</p>
+      <p>If you need it, ask your test lead or the administrator of the portal.</p>
+      <a class="btn btn-primary" href="/">Open your start page</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

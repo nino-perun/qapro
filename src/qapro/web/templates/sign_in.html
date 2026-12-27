@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="qa-signin">
+  <div class="content-card">
+    <div class="content-card-body text-center p-4">
+      <div class="mb-3"><span class="qa-brand-mark fs-3"><i class="bi bi-clipboard2-check" aria-hidden="true"></i></span></div>
+      <h4 class="mb-3">{{ portal_name }}</h4>
+      {% if sentence %}
+      <div class="alert alert-warning text-start" role="alert">{{ sentence }}</div>
+      {% endif %}
+      <a class="btn btn-primary btn-lg w-100" href="/auth/login">Sign in</a>
+      <p class="qa-muted-small mt-3 mb-0">You sign in with your QAPro account and your one-time code.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

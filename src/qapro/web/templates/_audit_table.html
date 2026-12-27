@@ -1,0 +1,15 @@
+{% set audit_rows = latest if latest is defined and latest is not none else rows %}
+{% if audit_rows %}
+<div class="table-responsive">
+  <table class="table table-hover table-sm align-middle mb-0">
+    <thead class="table-light"><tr><th class="ps-3">Time, UTC</th><th>Member</th><th class="pe-3">What happened</th></tr></thead>
+    <tbody>
+      {% for r in audit_rows %}
+      <tr><td class="ps-3 text-nowrap">{{ r.at | date }}, {{ r.at.strftime("%H:%M") }}</td><td>{{ r.actor }}</td><td class="pe-3 qa-wrap">{{ r.sentence }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="tq-empty-state"><i class="bi bi-journal" aria-hidden="true"></i><p class="mb-0">No change matches.</p></div>
+{% endif %}
