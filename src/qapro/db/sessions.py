@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.engine import RowMapping
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -85,12 +85,28 @@ async def live(
     return _row(m) if m else None
 
 
-async def touch(conn: AsyncConnection, session_hash: str, *, now: datetime) -> None:
-    await conn.execute(
+async def find(conn: AsyncConnection, session_hash: str) -> SessionRow | None:
+    """The session whatever its state: sign-out also ends a session that is idle or revoked."""
+    m = (await conn.execute(select(web_session).where(web_session.c.id == session_hash))).mappings().first()
+    return _row(m) if m else None
+
+
+async def touch(conn: AsyncConnection, session_hash: str, *, now: datetime) -> bool:
+    """Mark the session used. False when it was revoked meanwhile, such as by End access (IAM-052).
+
+    The UPDATE waits for a transaction that is revoking the row, then sees the revocation.
+    """
+    result = await conn.execute(
         update(web_session)
-        .where(web_session.c.id == session_hash, web_session.c.last_seen_at < now)
-        .values(last_seen_at=now)
+        .where(
+            web_session.c.id == session_hash,
+            web_session.c.revoked_at.is_(None),
+            web_session.c.expires_at > now,
+        )
+        .values(last_seen_at=func.greatest(web_session.c.last_seen_at, now))
+        .returning(web_session.c.id)
     )
+    return result.first() is not None
 
 
 async def record_recheck(
@@ -111,12 +127,15 @@ async def record_recheck(
     await conn.execute(update(web_session).where(web_session.c.id == session_hash).values(**values))
 
 
-async def revoke(conn: AsyncConnection, session_hash: str, *, now: datetime) -> None:
-    await conn.execute(
+async def revoke(conn: AsyncConnection, session_hash: str, *, now: datetime) -> bool:
+    """End the session. False when it had already ended."""
+    result = await conn.execute(
         update(web_session)
         .where(web_session.c.id == session_hash, web_session.c.revoked_at.is_(None))
         .values(revoked_at=now)
+        .returning(web_session.c.id)
     )
+    return result.first() is not None
 
 
 async def revoke_member(conn: AsyncConnection, member_id: int, *, now: datetime) -> int:

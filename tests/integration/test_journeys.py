@@ -16,21 +16,27 @@ from sqlalchemy.engine import Engine
 
 from qapro.auth.oidc import new_pkce
 from qapro.auth.signin import SignedIn, complete_sign_in
+from qapro.db import members as db_members
+from qapro.db import sessions as db_sessions
 from tests.fakes.provider import User, new_user
 from tests.integration.conftest import ORIGIN, Portal
+from tests.support import api_routes
 
 pytestmark = pytest.mark.integration
 
 JSON = {"Accept": "application/json"}
 
 
-async def sign_in(portal: Portal, user: User, *, next_path: str | None = None) -> httpx.Response:
+async def sign_in(
+    portal: Portal, user: User, *, next_path: str | None = None, http: httpx.AsyncClient | None = None
+) -> httpx.Response:
     """The whole browser journey: login, the provider, the callback. Returns the callback's answer."""
+    browser = http or portal.http
     url = "/auth/login" + (f"?next={next_path}" if next_path else "")
-    login = await portal.http.get(url)
+    login = await browser.get(url)
     assert login.status_code == 303
     code, state = portal.provider.approve(login.headers["location"], user)
-    return await portal.http.get(f"/auth/callback?code={code}&state={state}")
+    return await browser.get(f"/auth/callback?code={code}&state={state}")
 
 
 def csrf(page: httpx.Response) -> dict[str, str]:
@@ -153,8 +159,20 @@ async def test_a_sign_in_without_the_one_time_code_asks_for_one_more(portal: Por
     assert r.status_code == 403
     assert "Sign in once more, with your one-time code." in r.text
     assert await actions(portal) == ["sign_in_refused_second_factor"]
+    # The button asks the provider for a fresh sign-in, so its cookie cannot repeat the refusal.
+    assert 'href="/auth/login?fresh=1"' in r.text
+    login = await portal.http.get("/auth/login?fresh=1")
     user.amr = ["pwd", "otp"]
-    assert (await sign_in(portal, user)).status_code == 303
+    code, state = portal.provider.approve(login.headers["location"], user)
+    assert portal.provider.last_prompt == "login"
+    assert (await portal.http.get(f"/auth/callback?code={code}&state={state}")).status_code == 303
+
+
+async def test_other_refusals_and_failures_keep_the_plain_sign_in(portal: Portal) -> None:
+    r = await sign_in(portal, new_user([]))
+    assert 'href="/auth/login"' in r.text
+    await sign_in(portal, new_user(["qa-tester"]))
+    assert portal.provider.last_prompt is None
 
 
 async def test_a_role_change_at_the_provider_is_written_and_audited(portal: Portal) -> None:
@@ -242,6 +260,144 @@ async def test_a_refused_re_check_ends_the_session(portal: Portal) -> None:
     assert (await portal.http.get("/my-work", headers=JSON)).status_code == 401
 
 
+async def test_two_sessions_with_different_roles_do_not_flip_the_member_row(portal: Portal) -> None:
+    """IAM-051: only a sign-in or a re-check writes the role, so an older session cannot undo it."""
+    user = new_user(["qa-tester"])
+    async with portal.browser() as older:
+        await sign_in(portal, user, http=older)
+        user.realm_roles = ["qa-lead"]
+        await sign_in(portal, user)  # a newer session, as test lead
+        for _ in range(2):
+            assert (await older.get("/my-work")).status_code == 200
+            assert (await portal.http.get("/my-work")).status_code == 200
+            assert await rows(portal, "SELECT role FROM qapro.member") == [("test_lead",)]
+        # The older session acts on its own token until its re-check, and shows its own role.
+        assert ">Members and audit<" not in (await older.get("/my-work")).text
+        portal.clock.advance(minutes=10)
+        assert ">Members and audit<" in (await older.get("/my-work")).text
+    assert await rows(portal, "SELECT role FROM qapro.member") == [("test_lead",)]
+    assert (await actions(portal)).count("role_changed") == 1
+
+
+async def test_requests_that_meet_at_the_re_check_refresh_once(
+    portal: Portal, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The claim of the re-check lets one request call the provider; the others go on (IAM-021).
+
+    The three requests all read the session before any of them claims, so they really compete.
+    """
+    await sign_in(portal, new_user(["qa-tester"]))
+    original = db_sessions.live
+    all_read = asyncio.Barrier(3)
+
+    async def live_then_wait(*args: Any, **kwargs: Any) -> Any:
+        row = await original(*args, **kwargs)
+        await asyncio.wait_for(all_read.wait(), timeout=5)
+        return row
+
+    monkeypatch.setattr(db_sessions, "live", live_then_wait)
+    portal.provider.refresh_delay = 0.2
+    portal.clock.advance(minutes=10)
+    answers = await asyncio.gather(*(portal.http.get("/my-work") for _ in range(3)))
+    assert [a.status_code for a in answers] == [200, 200, 200]
+    assert portal.provider.refreshes == 1
+
+
+async def test_a_change_from_another_origin_does_not_keep_the_session_alive(portal: Portal) -> None:
+    """IAM-023 and IAM-030: the Origin is checked before the session is touched."""
+    await sign_in(portal, new_user(["qa-tester"]))
+    page = await portal.http.get("/my-work")
+    seen = await rows(portal, "SELECT last_seen_at FROM qapro.web_session")
+    portal.clock.advance(minutes=5)
+    r = await portal.http.post("/auth/keepalive", headers={**csrf(page), "Origin": "https://qa.evil.example"})
+    assert r.status_code == 403
+    assert await rows(portal, "SELECT last_seen_at FROM qapro.web_session") == seen
+
+
+async def test_a_request_meeting_end_access_is_refused(
+    portal: Portal, owner_engine: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """IAM-052: access ending between the gate's read and its write still refuses that request."""
+    await sign_in(portal, new_user(["qa-tester"]))
+    original = db_members.by_id
+    ended = False
+
+    async def by_id_then_end_access(conn: Any, member_id: int, *, lock: bool = False) -> Any:
+        nonlocal ended
+        row = await original(conn, member_id, lock=lock)
+        if not ended:
+            ended = True
+            with owner_engine.begin() as c:
+                c.execute(text("UPDATE qapro.member SET state = 'ended', ended_at = now()"))
+                c.execute(text("UPDATE qapro.web_session SET revoked_at = now()"))
+        return row
+
+    monkeypatch.setattr(db_members, "by_id", by_id_then_end_access)
+    assert (await portal.http.get("/my-work", headers=JSON)).status_code == 401
+    assert ended
+
+
+async def test_get_requests_change_nothing(portal: Portal) -> None:
+    """IAM-030: a GET writes nothing but the time of use, and the audit of a refused page."""
+    await sign_in(portal, new_user(["qa-tester"], name="Mira Kovac", user_name="mira.kovac"))
+    await sign_in(portal, new_user(["qa-admin"]))
+
+    async def snapshot() -> list[Any]:
+        return [
+            await rows(portal, "SELECT * FROM qapro.member ORDER BY id"),
+            await rows(
+                portal,
+                "SELECT id, member_id, roles, groups, csrf_token, id_token, refresh_token, created_at, "
+                "roles_checked_at, expires_at, revoked_at FROM qapro.web_session ORDER BY id",
+            ),
+            await rows(portal, "SELECT * FROM qapro.audit_row WHERE action <> 'page_refused' ORDER BY id"),
+        ]
+
+    before = await snapshot()
+    gets = [r.path for r in api_routes(portal.app) if "GET" in (r.methods or set()) and "{" not in r.path]
+    assert {"/my-work", "/members", "/audit", "/guide"} <= set(gets)
+    for path in gets:
+        if path not in ("/auth/login", "/auth/callback"):  # they would replace the session cookie
+            await portal.http.get(path)
+            await portal.http.get(path, headers=JSON)
+    assert await snapshot() == before
+
+
+async def test_sign_out_after_the_session_went_idle_still_ends_it_at_the_provider(portal: Portal) -> None:
+    """IAM-008: an idle session must not turn sign-out into a silent sign-in at the provider."""
+    await sign_in(portal, new_user(["qa-tester"]))
+    page = await portal.http.get("/my-work")
+    portal.clock.advance(minutes=21)
+    assert (await portal.http.get("/my-work", headers=JSON)).status_code == 401
+    r = await portal.http.post("/auth/logout", headers=csrf(page))
+    assert r.status_code == 200
+    target = r.json()["redirect"]
+    assert target.startswith("https://auth.example.test/realms/qapro/protocol/openid-connect/logout?")
+    assert "id_token_hint=" in target
+    assert await rows(portal, "SELECT count(*) FROM qapro.web_session WHERE revoked_at IS NULL") == [(0,)]
+    assert (await actions(portal))[-1] == "signed_out"
+    assert "qapro_session=" in r.headers["set-cookie"]  # deleted
+
+
+async def test_sign_out_checks_the_origin_and_any_session_token(portal: Portal) -> None:
+    await sign_in(portal, new_user(["qa-tester"]))
+    page = await portal.http.get("/my-work")
+    other_site = {**csrf(page), "Origin": "https://evil.example"}
+    assert (await portal.http.post("/auth/logout", headers=other_site)).status_code == 403
+    wrong_token = {**csrf(page), "X-QAPRO-CSRF": "x" * 43}
+    assert (await portal.http.post("/auth/logout", headers=wrong_token)).status_code == 403
+    assert (await portal.http.get("/my-work")).status_code == 200  # still signed in
+    # Without any session, sign-out only sends the browser to the provider's sign-out.
+    async with portal.browser() as fresh:
+        r = await fresh.post("/auth/logout", headers={"Origin": ORIGIN, **JSON})
+        assert r.status_code == 200
+        assert "id_token_hint=" not in r.json()["redirect"]
+        assert (
+            await fresh.post("/auth/logout", headers={"Origin": "https://evil.example"})
+        ).status_code == 403
+    assert (await actions(portal)).count("signed_out") == 0
+
+
 async def test_sign_out_revokes_the_session_and_goes_to_the_provider(portal: Portal) -> None:
     await sign_in(portal, new_user(["qa-tester"]))
     page = await portal.http.get("/my-work")
@@ -290,7 +446,7 @@ async def test_a_page_the_role_does_not_open_is_refused_and_audited(portal: Port
     assert "This page needs the role test lead or administrator. You are a viewer." in page.text
     r = await portal.http.get("/my-work", headers=JSON)
     assert r.status_code == 403
-    assert r.json()["detail"] == "This page needs the role tester or test lead."
+    assert r.json()["detail"] == "This page needs the role tester, test lead or administrator."
     detail = await rows(
         portal, "SELECT detail FROM qapro.audit_row WHERE action = 'page_refused' ORDER BY id"
     )
@@ -309,17 +465,10 @@ async def test_a_test_lead_sees_members_but_not_the_audit(portal: Portal) -> Non
 # -- ending access -----------------------------------------------------------------------------
 
 
-async def _second_browser(portal: Portal) -> httpx.AsyncClient:
-    return httpx.AsyncClient(
-        transport=portal.http._transport, base_url=ORIGIN, headers={"Accept": "text/html"}
-    )
-
-
 async def test_a_test_lead_ends_the_access_of_a_tester(portal: Portal) -> None:
     tester = new_user(["qa-tester"], name="Omar Siddiqui", user_name="omar.siddiqui")
-    async with await _second_browser(portal) as tester_browser:
-        other = Portal(tester_browser, portal.provider, portal.clock, portal.engine, portal.oidc)
-        await sign_in(other, tester)
+    async with portal.browser() as tester_browser:
+        await sign_in(portal, tester, http=tester_browser)
         assert (await tester_browser.get("/my-work")).status_code == 200
 
         await sign_in(portal, new_user(["qa-lead"], name="Mira Kovač", user_name="mira.kovac"))
@@ -343,7 +492,7 @@ async def test_a_test_lead_ends_the_access_of_a_tester(portal: Portal) -> None:
         assert ended[0][0]["sessions_ended"] == 1
         assert (await tester_browser.get("/my-work")).status_code == 303
         # A sign-in of an ended member is refused, with its sentence, and audited (IAM-053).
-        refused = await sign_in(other, tester)
+        refused = await sign_in(portal, tester, http=tester_browser)
         assert refused.status_code == 403
         assert "Your access to the portal has ended. Ask your test lead." in refused.text
 
@@ -359,8 +508,8 @@ async def test_a_test_lead_ends_the_access_of_a_tester(portal: Portal) -> None:
 
 async def test_only_a_tester_can_be_ended_and_never_oneself(portal: Portal) -> None:
     viewer = new_user(["qa-viewer"], name="Daniel Reyes", user_name="daniel.reyes")
-    async with await _second_browser(portal) as b:
-        await sign_in(Portal(b, portal.provider, portal.clock, portal.engine, portal.oidc), viewer)
+    async with portal.browser() as b:
+        await sign_in(portal, viewer, http=b)
     await sign_in(portal, new_user(["qa-admin"], name="Sara Ilić", user_name="sara.ilic"))
     page = await portal.http.get("/members")
     assert "End the access of" not in page.text

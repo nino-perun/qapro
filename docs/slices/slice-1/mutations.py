@@ -10,8 +10,10 @@ with the test database up (tools/test-db.sh):
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -89,7 +91,12 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
     ("auth/signing.py", "if not hmac.compare_digest(mac, expected):", "if False:", "IAM-002 signature"),
     ("auth/signing.py", 'path.startswith("//")', "False", "next path stays on the portal"),
     ("db/sessions.py", "        web_session.c.last_seen_at > now - idle,\n", "", "IAM-021 idle in the query"),
-    ("db/sessions.py", "        web_session.c.expires_at > now,\n", "", "IAM-021 absolute end in the query"),
+    (
+        "db/sessions.py",
+        "        web_session.c.expires_at > now,\n        web_session.c.last_seen_at",
+        "        web_session.c.last_seen_at",
+        "IAM-021 absolute end in the query",
+    ),
     (
         "db/sessions.py",
         "        web_session.c.revoked_at.is_(None),\n        web_session.c.expires_at",
@@ -117,9 +124,9 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
     ),
     (
         "auth/gate.py",
-        "        if member.role != role.value:\n            locked",
-        "        if False:\n            locked",
-        "IAM-043 member row follows the token",
+        "            if member.role != role.value:\n                locked",
+        "            if False:\n                locked",
+        "IAM-051 a re-check writes the member's role",
     ),
     (
         "auth/gate.py",
@@ -141,8 +148,8 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
     ),
     (
         "auth/csrf.py",
-        '    if origin.rstrip("/") != public_origin.rstrip("/"):\n        return False\n',
-        "",
+        '    return origin.rstrip("/") == public_origin.rstrip("/")',
+        "    return True",
         "IAM-030 origin",
     ),
     (
@@ -270,19 +277,131 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
         "IAM-012 groups claim is a list",
     ),
     ("web/logs.py", "    portal.setLevel(level)\n", "", "ARC-080 INFO lines reach the log"),
+    # The independent review (QA-040), each fix with its regression test.
+    (
+        "web/routes/auth.py",
+        "            s = await db_sessions.find(conn, h)",
+        "            s = await db_sessions.live(conn, h, now=now, idle=auth_sessions.IDLE)",
+        "IAM-008 sign-out ends an idle session at the provider",
+    ),
+    (
+        "web/errors.py",
+        "        # find the session's ID token, so the provider's session ends too (IAM-008).\n"
+        "        return response",
+        '        response.delete_cookie("qapro_session", path="/")\n        return response',
+        "IAM-008 a 401 keeps the cookie that sign-out needs",
+    ),
+    (
+        "web/routes/auth.py",
+        "                    raise CsrfRefused()\n                id_token = s.id_token",
+        "                    pass\n                id_token = s.id_token",
+        "IAM-030 sign-out checks the session's CSRF token",
+    ),
+    (
+        "web/routes/auth.py",
+        "    if not origin_ok(origin, c.settings.public_origin):\n        raise CsrfRefused()\n    id_token",
+        "    id_token",
+        "IAM-030 sign-out checks the Origin",
+    ),
+    (
+        "auth/gate.py",
+        "            if member.role != role.value:\n                locked",
+        "            pass\n        if member.role != role.value:\n                locked",
+        "IAM-051 only a re-check writes the role, so sessions do not flip it",
+    ),
+    (
+        "auth/gate.py",
+        "        if recheck_claimed:\n            await db_sessions.record_recheck(",
+        "        if True:\n            await db_sessions.record_recheck(",
+        "IAM-030 a GET writes nothing but the time of use",
+    ),
+    (
+        "db/sessions.py",
+        ".where(web_session.c.id == session_hash, web_session.c.roles_checked_at == seen_checked_at)",
+        ".where(web_session.c.id == session_hash)",
+        "IAM-021 one request at a time claims the re-check",
+    ),
+    (
+        "web/routes/auth.py",
+        'again = "/auth/login?fresh=1" if',
+        "again = SIGN_IN if",
+        "IAM-005 after a refusal for the code, the sign-in button asks for a fresh sign-in",
+    ),
+    (
+        "auth/oidc.py",
+        '            params["prompt"] = "login"',
+        "            pass",
+        "IAM-005 a fresh sign-in sends prompt=login",
+    ),
+    (
+        "web/templates/_audit_table.html",
+        "{{ r.at | clock }}",
+        '{{ r.at.strftime("%H:%M") }}',
+        "UX-014 the audit's hour is UTC",
+    ),
+    (
+        "db/engine.py",
+        """cursor.execute("SET TIME ZONE 'UTC'")""",
+        'cursor.execute("SELECT 1")',
+        "UX-014 connections in UTC",
+    ),
+    (
+        "web/deps.py",
+        '        if changes and not origin_ok(request.headers.get("origin"), c.settings.public_origin):\n'
+        "            raise CsrfRefused()\n",
+        "",
+        "IAM-023 a change from another origin does not keep the session alive",
+    ),
+    (
+        "db/sessions.py",
+        "            web_session.c.revoked_at.is_(None),\n"
+        "            web_session.c.expires_at > now,\n        )\n        .values(",
+        "            web_session.c.expires_at > now,\n        )\n        .values(",
+        "IAM-052 a request meeting End access is refused",
+    ),
+    (
+        "auth/oidc.py",
+        '        except json.JSONDecodeError:\n            raise SignInFailed("The token endpoint sent',
+        '        except KeyError:\n            raise SignInFailed("The token endpoint sent',
+        "IAM-024 a token answer that is not JSON is a failed sign-in",
+    ),
+    (
+        "db/migrations/versions/0001_members_sessions_audit.py",
+        '    for table in ("member", "audit_row"):',
+        "    for table in ():",
+        "OPS-016 the downgrade refuses while rows exist",
+    ),
+    (
+        "db/sessions.py",
+        "            web_session.c.expires_at > now,\n        )\n        .values(",
+        "        )\n        .values(",
+        "IAM-021 marking a session used refuses one past its absolute end",
+    ),
+    (
+        "auth/rights.py",
+        '    Right.LEAD: "the role test lead or administrator",',
+        '    Right.LEAD: "the role test lead",',
+        "IAM-044 a refusal names every role that holds the right",
+    ),
 ]
 
 
-def run(cmd: list[str]) -> bool:
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, check=False).returncode == 0  # noqa: S603
+def run(cmd: list[str], env: dict[str, str]) -> bool:
+    return subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, check=False).returncode == 0  # noqa: S603
 
 
 def tests_pass() -> bool:
+    """Both suites, each with a bytecode cache of its own.
+
+    Python trusts a cached module whose source has the same size and the same second of change. A
+    mutation that keeps the size, restored within that second, would otherwise run stale code.
+    """
     py = str(ROOT / ".venv" / "bin" / "python")
-    unit = run([py, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"])
-    if not unit:
-        return False
-    return run([py, "-m", "pytest", "-q", "-x", "-m", "integration", "-p", "no:cacheprovider"])
+    with tempfile.TemporaryDirectory(prefix="qapro-mutation-") as cache:
+        env = {**os.environ, "PYTHONPYCACHEPREFIX": cache}
+        if not run([py, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"], env):
+            return False
+        return run([py, "-m", "pytest", "-q", "-x", "-m", "integration", "-p", "no:cacheprovider"], env)
 
 
 def main() -> int:

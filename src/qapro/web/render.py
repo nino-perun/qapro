@@ -32,6 +32,13 @@ def format_time(value: datetime | None) -> str:
     return f"{v.day} {v:%B %Y}, {v:%H:%M} UTC"
 
 
+def format_clock(value: datetime | None) -> str:
+    """14:05, in UTC, for a column whose heading says UTC (UX-014)."""
+    if value is None:
+        return ""
+    return f"{value.astimezone(UTC):%H:%M}"
+
+
 def role_label(value: str | Role) -> str:
     try:
         return ROLE_LABELS[Role(value)]
@@ -49,6 +56,7 @@ def build_environment() -> Environment:
     )
     env.filters["date"] = format_date
     env.filters["time"] = format_time
+    env.filters["clock"] = format_clock
     env.filters["role_label"] = role_label
     env.globals["portal_name"] = PORTAL_NAME
     return env

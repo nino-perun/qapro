@@ -94,7 +94,11 @@ def main(argv: list[str]) -> int:
         case ["upgrade"]:
             upgrade(url)
         case ["downgrade", revision]:
-            downgrade(url, revision)
+            try:
+                downgrade(url, revision)
+            except RuntimeError as exc:  # a downgrade that refuses says why (OPS-016)
+                print(exc, file=sys.stderr)
+                return 1
         case ["current"]:
             print(current(url) or "none")
         case _:

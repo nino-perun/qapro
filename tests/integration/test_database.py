@@ -14,14 +14,39 @@ from sqlalchemy.exc import DBAPIError, ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from qapro.db import members, migrate, sessions, tables
-from qapro.db.engine import SchemaNotReady, check_schema
+from qapro.db.engine import SchemaNotReady, build_engine, check_schema
 from qapro.db.urls import sqlalchemy_url
 from tests.integration.conftest import FakeClock
 
 pytestmark = pytest.mark.integration
 
 
-def test_migrations_go_down_and_up_again(owner_url: str, owner_engine: Engine) -> None:
+def test_a_downgrade_refuses_while_members_or_audit_rows_exist(
+    owner_url: str, owner_engine: Engine, clean: None
+) -> None:
+    """OPS-016: a downgrade that would lose data refuses, with a sentence."""
+    head = migrate.head_revision()
+    with owner_engine.begin() as conn:
+        conn.execute(text("INSERT INTO qapro.audit_row (action, actor_name) VALUES ('signed_out', 'Lina')"))
+    with pytest.raises(RuntimeError, match="the table audit_row holds rows"):
+        migrate.downgrade(owner_url, "base")
+    assert migrate.current(owner_url) == head
+    with owner_engine.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM qapro.audit_row")).scalar() == 1
+
+
+async def test_every_connection_works_in_utc(app_url: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A time read back is UTC even when the server or the client defaults to another zone (UX-014)."""
+    monkeypatch.setenv("PGTZ", "Asia/Dubai")
+    e = build_engine(app_url)
+    try:
+        async with e.connect() as conn:
+            assert (await conn.execute(text("SHOW timezone"))).scalar() == "UTC"
+    finally:
+        await e.dispose()
+
+
+def test_migrations_go_down_and_up_again(owner_url: str, owner_engine: Engine, clean: None) -> None:
     head = migrate.head_revision()
     assert migrate.current(owner_url) == head
     migrate.downgrade(owner_url, "base")
@@ -152,6 +177,8 @@ async def test_expiry_is_part_of_the_session_query(engine: AsyncEngine) -> None:
             ("b" * 64, now - timedelta(minutes=21), now + timedelta(hours=7)),
             ("c" * 64, now - timedelta(hours=9), now - timedelta(hours=1)),
             ("d" * 64, now, now + timedelta(hours=8)),
+            # Used a minute ago, so only the absolute end can refuse it.
+            ("f" * 64, now - timedelta(minutes=1), now - timedelta(seconds=1)),
         ]:
             await sessions.insert(
                 conn,
@@ -177,3 +204,9 @@ async def test_expiry_is_part_of_the_session_query(engine: AsyncEngine) -> None:
         assert await sessions.live(conn, "c" * 64, now=now, idle=idle) is None  # past the absolute end
         assert await sessions.live(conn, "d" * 64, now=now, idle=idle) is None  # revoked
         assert await sessions.live(conn, "e" * 64, now=now, idle=idle) is None  # unknown
+        assert await sessions.live(conn, "f" * 64, now=now, idle=idle) is None  # past the end, not idle
+    async with engine.begin() as conn:
+        # Marking a session used also refuses one that ended meanwhile (IAM-052, IAM-021).
+        assert await sessions.touch(conn, "a" * 64, now=now) is True
+        assert await sessions.touch(conn, "d" * 64, now=now) is False  # revoked
+        assert await sessions.touch(conn, "f" * 64, now=now) is False  # past the absolute end

@@ -1,8 +1,9 @@
 """The gate that every request with a session passes (IAM-043, IAM-044, IAM-021, IAM-024).
 
 Cheapest and most absolute first: the session lives, the member exists and is active, the token still
-carries a role, the member row follows the token. The right itself is checked by the web layer with
-``qapro.auth.rights.grants``, against the role of the member row.
+carries a role, the session is still live when it is marked used, and at a re-check the member row
+follows the token. The right itself is checked by the web layer with ``qapro.auth.rights.grants``,
+against the role of the session's newest token.
 
 No database connection waits on the provider (ARC-042): the re-check reads, calls, then writes.
 """
@@ -68,11 +69,8 @@ async def authenticate(
     *,
     now: datetime,
 ) -> Principal | NoSession:
-    if not session_id:
-        return NoSession.NONE
-    try:
-        h = auth_sessions.session_hash(session_id)
-    except UnicodeEncodeError:
+    h = auth_sessions.cookie_hash(session_id)
+    if h is None:
         return NoSession.NONE
 
     async with engine.begin() as conn:
@@ -135,26 +133,30 @@ async def authenticate(
         return NoSession.NO_ROLE
 
     async with engine.begin() as conn:
+        # 3. The session is still live now: End access may have committed since the first read.
+        if not await db_sessions.touch(conn, h, now=now):
+            return NoSession.NONE
         if recheck_claimed:
             await db_sessions.record_recheck(
                 conn, h, roles=roles, groups=groups, refresh_token=refresh_token, id_token=id_token, now=now
             )
-        # 3. The member row follows the token; a change is written and audited (IAM-051).
-        if member.role != role.value:
-            locked = await members.by_id(conn, member.id, lock=True)
-            if locked is not None and locked.role != role.value:
-                await members.set_role(conn, member.id, role.value)
-                await audit.insert(
-                    conn,
-                    action=audit_codes.ROLE_CHANGED,
-                    actor_member_id=None,
-                    actor_name="The portal",
-                    actor_role=None,
-                    subject_member_id=member.id,
-                    detail={"old": locked.role, "new": role.value},
-                    at=now,
-                )
-        await db_sessions.touch(conn, h, now=now)
+            # 4. A re-check compares the role with the member row; a change is written and audited
+            # (IAM-051). Between re-checks a session acts on its own token's role and writes nothing,
+            # so two sessions with tokens of different ages never overwrite each other.
+            if member.role != role.value:
+                locked = await members.by_id(conn, member.id, lock=True)
+                if locked is not None and locked.role != role.value:
+                    await members.set_role(conn, member.id, role.value)
+                    await audit.insert(
+                        conn,
+                        action=audit_codes.ROLE_CHANGED,
+                        actor_member_id=None,
+                        actor_name="The portal",
+                        actor_role=None,
+                        subject_member_id=member.id,
+                        detail={"old": locked.role, "new": role.value},
+                        at=now,
+                    )
 
     return Principal(
         member_id=member.id,

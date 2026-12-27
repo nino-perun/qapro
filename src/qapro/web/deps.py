@@ -7,7 +7,7 @@ from typing import Final
 
 from fastapi import Request
 
-from qapro.auth.csrf import csrf_ok
+from qapro.auth.csrf import csrf_ok, origin_ok
 from qapro.auth.gate import NoSession, Principal, authenticate
 from qapro.auth.rights import RIGHT_LABELS, Right, grants
 from qapro.auth.sessions import COOKIE, CSRF_HEADER
@@ -23,10 +23,15 @@ def require(right: Right) -> Callable[[Request], Awaitable[Principal]]:
     async def gate(request: Request) -> Principal:
         c = ctx(request)
         now = c.clock()
+        changes = request.method not in SAFE_METHODS
+        # A change from another origin is refused before the session is read, so it neither keeps the
+        # session alive (IAM-023) nor runs its re-check.
+        if changes and not origin_ok(request.headers.get("origin"), c.settings.public_origin):
+            raise CsrfRefused()
         result = await authenticate(c.engine, c.oidc, request.cookies.get(COOKIE), now=now)
         if isinstance(result, NoSession):
             raise NotSignedIn(result)
-        if request.method not in SAFE_METHODS and not csrf_ok(
+        if changes and not csrf_ok(
             header_token=request.headers.get(CSRF_HEADER),
             session_token=result.csrf_token,
             origin=request.headers.get("origin"),

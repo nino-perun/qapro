@@ -13,8 +13,10 @@ from qapro.web.app import create_app
 from qapro.web.deps import RIGHT_ATTRIBUTE
 from qapro.web.nav import home_for, items_for
 from tests.fakes.provider import CLIENT_ID, CLIENT_SECRET, ISSUER, FakeProvider
+from tests.support import api_routes
 
-WITHOUT_RIGHT = {"/healthz", "/readyz", "/", "/auth/login", "/auth/callback"}
+# Sign-out needs no live session (IAM-008): it checks the Origin, and the CSRF token of any session.
+WITHOUT_RIGHT = {"/healthz", "/readyz", "/", "/auth/login", "/auth/callback", "/auth/logout"}
 
 SETTINGS = {
     "QAPRO_PUBLIC_ORIGIN": "https://qapro.example.test",
@@ -37,19 +39,6 @@ def _app() -> object:
     return create_app(settings, create_async_engine("postgresql+psycopg://x@127.0.0.1:1/none"), oidc)
 
 
-def _api_routes(app: object) -> list[APIRoute]:
-    """Every APIRoute, also those inside included routers."""
-    found: list[APIRoute] = []
-    pending = list(app.routes)  # type: ignore[attr-defined]
-    while pending:
-        r = pending.pop(0)
-        if isinstance(r, APIRoute):
-            found.append(r)
-        elif hasattr(r, "original_router"):
-            pending.extend(r.original_router.routes)
-    return found
-
-
 def _rights(route: APIRoute) -> list[Right]:
     return [
         getattr(d.call, RIGHT_ATTRIBUTE)
@@ -59,7 +48,7 @@ def _rights(route: APIRoute) -> list[Right]:
 
 
 def test_every_route_declares_exactly_one_right() -> None:
-    routes = _api_routes(_app())
+    routes = api_routes(_app())
     assert len(routes) >= 10
     for route in routes:
         if route.path in WITHOUT_RIGHT:
@@ -68,8 +57,11 @@ def test_every_route_declares_exactly_one_right() -> None:
             assert len(_rights(route)) == 1, route.path
 
 
-def test_changes_are_posts_and_gets_change_nothing() -> None:
-    for route in _api_routes(_app()):
+def test_every_route_is_a_get_or_a_post() -> None:
+    """A change is a POST; that GETs change nothing is shown on the database by test_journeys."""
+    methods = {m for route in api_routes(_app()) for m in route.methods or set()}
+    assert methods <= {"GET", "POST"}
+    for route in api_routes(_app()):
         if route.path.startswith(("/members/", "/auth/logout", "/auth/keepalive")):
             assert route.methods == {"POST"}, route.path
 

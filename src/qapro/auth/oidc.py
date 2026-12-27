@@ -191,20 +191,21 @@ class OidcClient:
 
     # -- the sign-in ----------------------------------------------------------------------------
 
-    def authorization_url(self, *, state: str, nonce: str, challenge: str) -> str:
-        query = urlencode(
-            {
-                "response_type": "code",
-                "client_id": self._client_id,
-                "redirect_uri": self._redirect_uri,
-                "scope": "openid profile email",
-                "state": state,
-                "nonce": nonce,
-                "code_challenge": challenge,
-                "code_challenge_method": "S256",
-            }
-        )
-        return f"{self.metadata.authorization_endpoint}?{query}"
+    def authorization_url(self, *, state: str, nonce: str, challenge: str, fresh: bool = False) -> str:
+        """The provider's sign-in page. ``fresh`` asks for a new sign-in, not one from its cookie."""
+        params = {
+            "response_type": "code",
+            "client_id": self._client_id,
+            "redirect_uri": self._redirect_uri,
+            "scope": "openid profile email",
+            "state": state,
+            "nonce": nonce,
+            "code_challenge": challenge,
+            "code_challenge_method": "S256",
+        }
+        if fresh:
+            params["prompt"] = "login"
+        return f"{self.metadata.authorization_endpoint}?{urlencode(params)}"
 
     async def finish_sign_in(self, *, code: str, verifier: str, nonce: str) -> SignInResult:
         tokens = await self._token_call(
@@ -376,7 +377,10 @@ class OidcClient:
             except json.JSONDecodeError:
                 pass
             raise SignInFailed(f"The token endpoint refused the call: {resp.status_code} {error}".strip())
-        doc = resp.json()
+        try:
+            doc = resp.json()
+        except json.JSONDecodeError:
+            raise SignInFailed("The token endpoint sent an answer that is not JSON.") from None
         if not isinstance(doc, dict):
             raise SignInFailed("The token endpoint sent an answer that is not an object.")
         return doc

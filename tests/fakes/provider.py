@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import json
@@ -66,6 +67,13 @@ class FakeProvider:
         self.sign_with: rsa.RSAPrivateKey | None = None
         # The issuer the discovery document names; another value tests the start-up check.
         self.discovery_issuer = ISSUER
+        # A body other than JSON for every token answer of status 200, for the client's own check.
+        self.token_text: str | None = None
+        # Refresh calls take this long, so two requests can meet at the re-check.
+        self.refresh_delay = 0.0
+        self.refreshes = 0
+        # The prompt parameter of the last approved sign-in: "login" asks for a fresh sign-in.
+        self.last_prompt: str | None = None
 
     # -- the browser part, done by the test ----------------------------------------------------
 
@@ -74,6 +82,7 @@ class FakeProvider:
         query = parse_qs(authorization_url.split("?", 1)[1])
         assert query["code_challenge_method"] == ["S256"]
         assert query["client_id"] == [CLIENT_ID]
+        self.last_prompt = query.get("prompt", [None])[0]
         code = secrets.token_urlsafe(16)
         self.codes[code] = PendingCode(
             user=user,
@@ -173,17 +182,27 @@ class FakeProvider:
             challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
             if challenge != pending.challenge or form.get("redirect_uri") != pending.redirect_uri:
                 return httpx.Response(400, json={"error": "invalid_grant"})
+            if self.token_text is not None:
+                return httpx.Response(200, text=self.token_text)
             return httpx.Response(200, json=self._tokens(pending.user, pending.nonce))
         if form.get("grant_type") == "refresh_token":
             user = self.refresh_tokens.get(form.get("refresh_token", ""))
+            self.refreshes += 1
             if user is None or self.refuse_refresh:
                 return httpx.Response(400, json={"error": "invalid_grant"})
+            if self.token_text is not None:
+                return httpx.Response(200, text=self.token_text)
             body = self._tokens(user, None)
             return httpx.Response(200, json=body)
         return httpx.Response(400, json={"error": "unsupported_grant_type"})
 
+    async def _handle(self, request: httpx.Request) -> httpx.Response:
+        if self.refresh_delay and b"grant_type=refresh_token" in request.content:
+            await asyncio.sleep(self.refresh_delay)
+        return self.handler(request)
+
     def client(self) -> httpx.AsyncClient:
-        return httpx.AsyncClient(transport=httpx.MockTransport(self.handler))
+        return httpx.AsyncClient(transport=httpx.MockTransport(self._handle))
 
 
 def new_user(roles: list[str], *, name: str = "Lina Haddad", user_name: str = "lina.haddad") -> User:

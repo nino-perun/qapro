@@ -24,6 +24,7 @@ dev = [
     "mypy>=1.18",
     "pytest>=8.4",
     "pytest-asyncio>=1.2",
+    "playwright>=1.66",  # the browser check of each slice (QA-030)
 ]
 
 [tool.setuptools.packages.find]

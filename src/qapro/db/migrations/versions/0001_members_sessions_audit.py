@@ -104,6 +104,15 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # OPS-016: a downgrade that would lose data refuses while a table holds rows. Sessions are not
+    # data worth keeping; the members and the audit are.
+    bind = op.get_bind()
+    for table in ("member", "audit_row"):
+        if bind.exec_driver_sql(f"SELECT EXISTS (SELECT 1 FROM {SCHEMA}.{table})").scalar():  # noqa: S608 - constants
+            raise RuntimeError(
+                f"The downgrade of revision 0001 refuses: the table {table} holds rows, "
+                "and the downgrade would delete them."
+            )
     op.execute(f"DROP TABLE {SCHEMA}.audit_row")
     op.execute(f"DROP TABLE {SCHEMA}.web_session")
     op.execute(f"DROP TABLE {SCHEMA}.member")

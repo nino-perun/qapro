@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from qapro.auth.rights import Right, Role, grants, role_from_realm_roles
+from qapro.auth.rights import RIGHT_LABELS, ROLE_LABELS, Right, Role, grants, role_from_realm_roles
 
 A, L, T, V = Role.ADMINISTRATOR, Role.TEST_LEAD, Role.TESTER, Role.VIEWER
 
@@ -41,3 +41,15 @@ def test_each_right_matches_the_table(right: Right) -> None:
 )
 def test_the_highest_role_wins(realm_roles: list[str], expected: Role | None) -> None:
     assert role_from_realm_roles(realm_roles) == expected
+
+
+@pytest.mark.parametrize("right", list(Right))
+def test_each_refusal_names_every_role_that_holds_the_right(right: Right) -> None:
+    """The sentence of a refused page names exactly the roles of the table, no fewer (IAM-044)."""
+    label = RIGHT_LABELS[right]
+    if TABLE[right] == set(Role):
+        assert label == "a role in the portal"
+        return
+    assert label.startswith("the role ")
+    named = label.removeprefix("the role ").replace(" or ", ", ").split(", ")
+    assert set(named) == {ROLE_LABELS[r].lower() for r in TABLE[right]}

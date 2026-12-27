@@ -6,7 +6,8 @@
   const csrf = csrfMeta ? csrfMeta.getAttribute("content") : "";
 
   // A refusal of a fetch arrives as JSON with a sentence in detail (UX-062).
-  async function post(url, body) {
+  // A 401 sends the browser to the sign-in, unless toSignIn is false: sign-out never turns into a sign-in.
+  async function post(url, body, toSignIn) {
     const response = await fetch(url, {
       method: "POST",
       credentials: "same-origin",
@@ -23,7 +24,7 @@
     } catch (e) {
       data = {};
     }
-    if (response.status === 401) {
+    if (response.status === 401 && toSignIn !== false) {
       window.location.assign("/auth/login?next=" + encodeURIComponent(window.location.pathname + window.location.search));
       throw new Error("signed out");
     }
@@ -97,11 +98,11 @@
     signOut.addEventListener("click", async function () {
       signOut.setAttribute("disabled", "");
       try {
-        const data = await post("/auth/logout");
+        const data = await post("/auth/logout", {}, false);
         window.location.assign(data.redirect || "/");
       } catch (e) {
         signOut.removeAttribute("disabled");
-        if (e.message !== "signed out") toast(e.message);
+        toast(e.message);
       }
     });
   }
@@ -126,7 +127,7 @@
       sending = true;
       last = Date.now();
       try {
-        await post("/auth/keepalive");
+        await post("/auth/keepalive", {}, false);
       } catch (e) {
         // A failed ping changes nothing on the page; the next real use tries again.
       } finally {

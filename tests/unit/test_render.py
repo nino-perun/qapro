@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta, timezone
 
-from qapro.web.render import format_date, format_time, role_label
+from qapro.web.render import Renderer, format_clock, format_date, format_time, role_label
 
 
 def test_dates_are_written_out() -> None:
@@ -14,6 +14,19 @@ def test_dates_are_written_out() -> None:
 def test_times_are_in_utc_and_say_so() -> None:
     plus4 = timezone(timedelta(hours=4))
     assert format_time(datetime(2026, 12, 4, 2, 5, tzinfo=plus4)) == "3 December 2026, 22:05 UTC"
+
+
+def test_the_clock_of_a_time_column_is_in_utc() -> None:
+    plus4 = timezone(timedelta(hours=4))
+    assert format_clock(datetime(2026, 12, 4, 2, 5, tzinfo=plus4)) == "22:05"
+
+
+def test_the_audit_table_shows_date_and_hour_of_the_same_utc_moment() -> None:
+    """A time read in another zone shows in UTC, so the date and the hour never come from two days."""
+    plus4 = timezone(timedelta(hours=4))
+    row = {"at": datetime(2026, 12, 28, 2, 5, tzinfo=plus4), "actor": "Lina", "sentence": "Signed in."}
+    html = Renderer().env.get_template("_audit_table.html").render(rows=[row])
+    assert "27 December 2026, 22:05" in html
 
 
 def test_role_labels() -> None:

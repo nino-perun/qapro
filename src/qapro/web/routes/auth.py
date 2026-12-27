@@ -10,15 +10,17 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 from qapro.auth import sessions as auth_sessions
+from qapro.auth.csrf import csrf_ok, origin_ok
 from qapro.auth.gate import Principal, authenticate
 from qapro.auth.oidc import ProviderUnavailable, SignInFailed, new_pkce
 from qapro.auth.rights import Right
 from qapro.auth.signin import Refusal, Refused, complete_sign_in
 from qapro.auth.signing import FLOW_MAX_AGE_SECONDS, SignInFlow, read_flow, safe_next_path, sign_flow
-from qapro.db import audit, audit_codes
+from qapro.db import audit, audit_codes, members
 from qapro.db import sessions as db_sessions
 from qapro.web.context import client_ip, ctx
 from qapro.web.deps import require
+from qapro.web.errors import CsrfRefused
 from qapro.web.nav import home_for
 
 log = logging.getLogger(__name__)
@@ -31,6 +33,9 @@ REFUSALS: Final[dict[Refusal, str]] = {
     Refusal.NO_ROLE: "Your account has no role in the portal. Ask your test lead.",
     Refusal.SECOND_FACTOR: "Sign in once more, with your one-time code.",
 }
+
+
+SIGN_IN: Final = "/auth/login"
 
 
 def _cookie_args(request: Request) -> dict[str, object]:
@@ -50,7 +55,8 @@ async def root(request: Request) -> Response:
 
 
 @router.get("/auth/login")
-async def login(request: Request, next: str | None = None) -> Response:
+async def login(request: Request, next: str | None = None, fresh: bool = False) -> Response:
+    """To the provider. ``fresh`` asks for a new sign-in, after a refusal for the one-time code."""
     c = ctx(request)
     pkce = new_pkce()
     flow = SignInFlow(
@@ -61,7 +67,9 @@ async def login(request: Request, next: str | None = None) -> Response:
         issued_at=int(c.clock().timestamp()),
     )
     try:
-        target = c.oidc.authorization_url(state=flow.state, nonce=flow.nonce, challenge=pkce.challenge)
+        target = c.oidc.authorization_url(
+            state=flow.state, nonce=flow.nonce, challenge=pkce.challenge, fresh=fresh
+        )
     except ProviderUnavailable:
         return c.renderer.bare(request, "sign_in.html", status_code=503, sentence=FAILED)
     response = RedirectResponse(target, status_code=303)
@@ -113,8 +121,11 @@ async def callback(
     )
     if isinstance(outcome, Refused):
         log.info("sign-in refused: %s", outcome.reason.value, extra={"route": "/auth/callback"})
+        # After a sign-in without the one-time code, the next one must not come from the provider's
+        # cookie, or it lacks the code again and the refusal repeats.
+        again = "/auth/login?fresh=1" if outcome.reason is Refusal.SECOND_FACTOR else SIGN_IN
         response = c.renderer.bare(
-            request, "sign_in.html", status_code=403, sentence=REFUSALS[outcome.reason]
+            request, "sign_in.html", status_code=403, sentence=REFUSALS[outcome.reason], sign_in_url=again
         )
         response.delete_cookie(auth_sessions.FLOW_COOKIE, path="/auth")
         return response
@@ -133,25 +144,46 @@ async def callback(
 
 
 @router.post("/auth/logout")
-async def logout(
-    request: Request, principal: Annotated[Principal, Depends(require(Right.SIGNED_IN))]
-) -> Response:
+async def logout(request: Request) -> Response:
+    """Sign-out works without a live session (IAM-008).
+
+    A session that went idle still ends at the provider, or the provider's own session would sign the
+    member straight back in. The Origin is always checked; when the browser still holds a session row,
+    live or not, its CSRF token is checked too.
+    """
     c = ctx(request)
     now = c.clock()
-    async with c.engine.begin() as conn:
-        await db_sessions.revoke(conn, principal.session_hash, now=now)
-        await audit.insert(
-            conn,
-            action=audit_codes.SIGNED_OUT,
-            actor_member_id=principal.member_id,
-            actor_name=principal.name,
-            actor_role=principal.role.value,
-            subject_member_id=principal.member_id,
-            source_ip=client_ip(request),
-            at=now,
-        )
+    origin = request.headers.get("origin")
+    if not origin_ok(origin, c.settings.public_origin):
+        raise CsrfRefused()
+    id_token: str | None = None
+    h = auth_sessions.cookie_hash(request.cookies.get(auth_sessions.COOKIE))
+    if h is not None:
+        async with c.engine.begin() as conn:
+            s = await db_sessions.find(conn, h)
+            if s is not None:
+                if not csrf_ok(
+                    header_token=request.headers.get(auth_sessions.CSRF_HEADER),
+                    session_token=s.csrf_token,
+                    origin=origin,
+                    public_origin=c.settings.public_origin,
+                ):
+                    raise CsrfRefused()
+                id_token = s.id_token
+                if await db_sessions.revoke(conn, h, now=now):
+                    member = await members.by_id(conn, s.member_id)
+                    await audit.insert(
+                        conn,
+                        action=audit_codes.SIGNED_OUT,
+                        actor_member_id=s.member_id,
+                        actor_name=member.display_name if member else s.user_name,
+                        actor_role=member.role if member else None,
+                        subject_member_id=s.member_id,
+                        source_ip=client_ip(request),
+                        at=now,
+                    )
     target = c.oidc.end_session_url(
-        id_token=principal.id_token, post_logout_redirect_uri=f"{c.settings.public_origin}/"
+        id_token=id_token, post_logout_redirect_uri=f"{c.settings.public_origin}/"
     )
     response = JSONResponse({"redirect": target or "/"})
     response.delete_cookie(auth_sessions.COOKIE, path="/")

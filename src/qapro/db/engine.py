@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from sqlalchemy import text
+from typing import Any
+
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from qapro.db.tables import SCHEMA
@@ -14,13 +16,23 @@ class SchemaNotReady(Exception):
 
 
 def build_engine(url: str) -> AsyncEngine:
-    return create_async_engine(
+    engine = create_async_engine(
         sqlalchemy_url(url),
         pool_size=5,
         max_overflow=5,
         pool_pre_ping=True,
         pool_timeout=10,
     )
+    event.listen(engine.sync_engine, "connect", _utc)
+    return engine
+
+
+def _utc(dbapi_connection: Any, _record: Any) -> None:
+    """Every connection in UTC, whatever the server, the role or PGTZ says, so a time read back is UTC."""
+    cursor = dbapi_connection.cursor()
+    cursor.execute("SET TIME ZONE 'UTC'")
+    cursor.close()
+    dbapi_connection.commit()  # a SET inside a transaction that rolls back would be undone
 
 
 async def ping(engine: AsyncEngine) -> None:

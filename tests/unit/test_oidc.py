@@ -56,6 +56,31 @@ def test_authorization_url_uses_pkce_s256(client: OidcClient) -> None:
     assert "response_type=code" in url
 
 
+def test_a_fresh_sign_in_asks_the_provider_not_to_use_its_cookie(client: OidcClient) -> None:
+    assert "prompt=" not in client.authorization_url(state="s", nonce="n", challenge="c")
+    assert "prompt=login" in client.authorization_url(state="s", nonce="n", challenge="c", fresh=True)
+
+
+async def test_a_token_answer_that_is_not_json_fails_the_sign_in(
+    client: OidcClient, provider: FakeProvider
+) -> None:
+    provider.token_text = "<html>Bad gateway</html>"
+    with pytest.raises(SignInFailed, match="not JSON"):
+        await _sign_in(client, provider)
+
+
+async def test_a_refresh_answer_that_is_not_json_fails_the_re_check(
+    client: OidcClient, provider: FakeProvider
+) -> None:
+    result = await _sign_in(client, provider)
+    provider.token_text = "<html>Bad gateway</html>"
+    with pytest.raises(SignInFailed, match="not JSON"):
+        await client.refresh(
+            refresh_token=result.refresh_token,  # type: ignore[attr-defined]
+            subject=result.identity.subject,  # type: ignore[attr-defined]
+        )
+
+
 async def test_a_wrong_verifier_is_refused_by_the_provider(
     client: OidcClient, provider: FakeProvider
 ) -> None:

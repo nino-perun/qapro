@@ -29,5 +29,15 @@ def session_hash(session_id: str) -> str:
     return hashlib.sha256(session_id.encode("ascii", errors="strict")).hexdigest()
 
 
+def cookie_hash(cookie: str | None) -> str | None:
+    """The hash of a session cookie, or None for no cookie or one that cannot be a session id."""
+    if not cookie:
+        return None
+    try:
+        return session_hash(cookie)
+    except UnicodeEncodeError:
+        return None
+
+
 def new_csrf_token() -> str:
     return secrets.token_urlsafe(32)

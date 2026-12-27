@@ -199,14 +199,15 @@ Branch `slice-1`, from `dev` after `a16d1ac`.
    - a 256-bit identifier; the database keeps only its SHA-256;
    - 8 hours absolute and 20 minutes idle, with the expiry inside the query;
    - the role is re-checked every 10 minutes with the refresh token, and the newest refresh token is kept;
-   - a lost role or a refused re-check ends the session.
-5. CSRF: the header `X-QAPRO-CSRF` plus an Origin equal to the public origin, on every change.
+   - a lost role or a refused re-check ends the session;
+   - sign-out works without a live session, so a session that went idle still ends at the provider (IAM-008).
+5. CSRF: the header `X-QAPRO-CSRF` plus an Origin equal to the public origin, on every change. The Origin is checked before the session is read, so a refused change neither keeps the session alive nor runs its re-check.
 6. Roles and rights:
    - the four roles and the table of 12-identity-and-access section 5; the highest realm role wins;
    - every route declares its right;
    - a refusal shows "This page needs …" and is audited.
 7. Members:
-   - made at the first sign-in; the role follows the token at sign-in and at the re-check, audited;
+   - made at the first sign-in; the role follows the token at sign-in and at the re-check, audited, and only then: between re-checks a session acts on its own token's role and writes nothing (IAM-051);
    - two first sign-ins at once make one member (an advisory lock per subject).
 8. End access (IAM-052 as changed for TQPro): a test lead or an administrator ends the access of a tester, never their own, and every session of the tester ends at once.
 9. The audit: a sentence for each code; the page Members and audit, with the latest changes for an administrator; the page Audit, with filters by member, area and day.
@@ -218,11 +219,17 @@ Branch `slice-1`, from `dev` after `a16d1ac`.
 12. Lab scripts in TQPro `scripts/qapro/lab/portal/`: `portal-setup.sh`, run once by the owner, and `portal-deploy.sh`.
 
 **Checks**
-- `make check`: ruff, ruff format, mypy strict and 117 unit tests.
-- `make check-db`: 39 integration tests against PostgreSQL 16 in a throwaway container (`tools/test-db.sh`).
-- Mutations (QA-020): 56 of 56 caught, with `docs/slices/slice-1/mutations.py`.
-  - The first run caught 48 of 53. Four survivors got a test: the issuer of the discovery document, the gate's own check of an ended member, the sessions revoked by End access, and strict template variables.
-  - The fifth survivor was a wrong text in the script itself. The three rules from the review were added afterwards.
+- `make check`: ruff, ruff format, mypy strict and 132 unit tests.
+- `make check-db`: 49 integration tests against PostgreSQL 16 in a throwaway container (`tools/test-db.sh`).
+- `make browser-check` (QA-030 to QA-032): 172 checks passed, with `docs/slices/slice-1/browser_check.py`.
+  - The portal runs on the test database with the fake provider and a fake clock. The provider's sign-in and sign-out pages run on a local HTTPS server, which headless Chromium reaches by the provider's name.
+  - Each role at 1,360 and 390 pixels: the sign-in by keyboard, the top bar, every page, Tab reaching every control, no sideways scroll, the refusal sentences, End access behind the dialog by keyboard, the audit filter, sign-out, and sign-out after 21 idle minutes.
+  - Run against the code before the review fixes, the same script fails 11 checks, among them the sign-out after idle minutes that signed the member in again.
+- Mutations (QA-020): 73 of 73 caught, with `docs/slices/slice-1/mutations.py`.
+  - The first run caught 48 of 53. Four survivors got a test: the issuer of the discovery document, the gate's own check of an ended member, the sessions revoked by End access, and strict template variables. The fifth survivor was a wrong text in the script itself.
+  - Three rules from the author's review, then 17 from the independent review, were added afterwards. Two survivors came up on the way. The absolute end in the session query was still enforced by the new liveness check of `touch`, so a direct test of each query now holds each place on its own. The claim of the re-check survived one run because the test's three requests did not always meet; they now all read the session before any of them claims.
+  - The script gives each test run a bytecode cache of its own (`PYTHONPYCACHEPREFIX`). Python trusts a cached module whose source has the same size and the same second of change, so a mutation restored within that second could run stale code; it once left the suite failing after a run. Later slices copy the script with this fix.
+- The development box needs, once: `pip install -r requirements-dev.txt`, `.venv/bin/playwright install chromium`, and on a box without a desktop the libraries Chromium loads (on this box: the packages of `libatk1.0-0t64`, `libatk-bridge2.0-0t64`, `libxcomposite1`, `libxdamage1`, `libxfixes3`, `libxrandr2`, `libgbm1`, `libasound2t64`, `libatspi2.0-0t64`, `fontconfig` and `fonts-liberation`).
 
 **Deviations from the spec, for the owner**
 1. Route-level tests and the model-against-migration test run in the integration suite, against a real database. The spec puts parts of them in the unit suite (QA-010).
@@ -237,9 +244,22 @@ Fixed, each with a test:
 - A 401 inside a page script lost the query string of the page.
 
 Left as they are, by choice:
-- The re-check is claimed before the provider call. A crash that is neither `SignInFailed` nor `ProviderUnavailable` would leave the session unchecked for ten more minutes. The OIDC client wraps every error of the provider in those two.
+- The re-check is claimed before the provider call. A crash that is neither `SignInFailed` nor `ProviderUnavailable` would leave the session unchecked for ten more minutes. The OIDC client wraps every error of the provider in those two; the independent review found one answer that was not wrapped, now fixed.
 - Every request with a session writes `last_seen_at`. That is cheap at the lab's scale; batch it if the portal grows.
 - A second sign-in in the same browser leaves the earlier session to idle out.
+
+**Independent review (QA-040)**
+An agent given the code and the spec, not this record, reviewed pull request 1. It found no P0, one P1, four P2 and five P3. Each was checked against the code; all ten are fixed, each with a test that fails on the old code.
+- P1. Sign-out after the session went idle signed the member back in: the POST got 401, the page script followed it to the sign-in, and the provider's own session signed the member in silently (IAM-008). Sign-out now needs no live session: it checks the Origin, checks the CSRF token of any session row the cookie names, ends that row, and returns the provider's sign-out with the ID token hint. A 401 no longer deletes the cookie, which sign-out needs; the page script never turns a sign-out or a keep-alive ping into a sign-in.
+- P2. Two sessions with tokens of different ages flipped the member's role on every request, each flip audited. Only a sign-in or a re-check now writes the role (IAM-051).
+- P2. After a refusal for the one-time code, the next sign-in could come from the provider's cookie and lack the code again. The button now asks the provider for a fresh sign-in (`prompt=login`). The lab acceptance should still try it on purpose (IAM-005).
+- P2. The audit's hour was the database session's local time under the heading "Time, UTC". The table uses a UTC filter, and every connection sets its time zone to UTC.
+- P2. The browser check was not built; the reason given (the real provider is needed) did not hold under QA-032. It is built now.
+- P3. A change from another origin kept the session alive before CSRF refused it. The Origin is now checked first.
+- P3. A request meeting End access between the gate's read and write still passed. Marking the session used now refuses a session revoked or past its end meanwhile.
+- P3. A token answer of status 200 that is not JSON escaped as a 500. It is now a failed sign-in or re-check.
+- P3. The downgrade of `0001` dropped members and the audit with their rows (OPS-016). It now refuses while either holds rows.
+- P3. Tests that claimed more than they proved: GETs that change nothing is now shown on the database for every GET route; requests that meet at the re-check refresh once; and the refusal labels of EXECUTE and LEAD now name the administrator, held to the rights table by a test.
 
 **Building blocks for later slices**
 1. **A route and its right.**
@@ -287,10 +307,13 @@ Left as they are, by choice:
     - The `portal` fixture runs the app on the test database with the fake provider and a fake clock.
     - The helpers: `sign_in(portal, new_user([...]))`, `csrf(page)` for a POST, `rows(portal, sql)`, and `actions(portal)` for the audit trail.
     - `tools/test-db.sh` and `make check-db` give a fresh PostgreSQL 16. Each slice copies `docs/slices/slice-1/mutations.py` to its own folder for QA-020.
+    - `portal.browser()` gives a second browser with cookies of its own, for journeys of two members or two sessions.
+    - The fake provider can slow its refresh (`refresh_delay`), count refreshes, answer with a body that is not JSON, and record the `prompt` of a sign-in.
+    - Each slice copies `docs/slices/slice-1/browser_check.py` and runs it with `make browser-check SLICE=slice-N`. Its `Run` helpers sign in by keyboard, check the top bar, Tab through every control, check sideways scroll and refusals, and sign out.
 12. **Lab deploy.** `scripts/qapro/lab/portal/portal-deploy.sh` (TQPro) deploys any committed tree of the repository, including its migrations.
 
 **Not built in slice 1**
-- The browser check runs at the lab acceptance with real users, not in the suite. The sign-in needs the real provider and a one-time code.
+- Nothing of the slice. The real provider's behaviour is checked at the lab acceptance.
 
 **Open items**
-- The lab acceptance: the owner signs in once per role through `auth.vanevski.net`.
+- The lab acceptance: the owner signs in once per role through `auth.vanevski.net`, and tries on purpose a sign-in without the one-time code, then the button Sign in after it, and sign-out after 25 idle minutes.

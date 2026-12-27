@@ -14,6 +14,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 import pytest
+from fastapi import FastAPI
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -108,6 +109,13 @@ class Portal:
     clock: FakeClock
     engine: AsyncEngine
     oidc: OidcClient
+    app: FastAPI
+
+    def browser(self) -> httpx.AsyncClient:
+        """A second browser on the same portal, with cookies of its own."""
+        return httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=self.app), base_url=ORIGIN, headers={"Accept": "text/html"}
+        )
 
 
 def make_settings(**extra: str) -> dict[str, str]:
@@ -138,5 +146,5 @@ async def portal(engine: AsyncEngine) -> AsyncIterator[Portal]:
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url=ORIGIN, headers={"Accept": "text/html"}
     ) as http:
-        yield Portal(http=http, provider=provider, clock=clock, engine=engine, oidc=oidc)
+        yield Portal(http=http, provider=provider, clock=clock, engine=engine, oidc=oidc, app=app)
     await provider_http.aclose()

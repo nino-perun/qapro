@@ -10,7 +10,6 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from qapro.auth import sessions as auth_sessions
 from qapro.auth.gate import Principal
 from qapro.web.context import ctx, wants_html
 
@@ -49,7 +48,8 @@ def install(app: FastAPI) -> None:
             )
         else:
             response = JSONResponse({"detail": "Sign in again."}, status_code=401)
-        response.delete_cookie(auth_sessions.COOKIE, path="/")
+        # The cookie stays: the server refuses a dead session anyway, and sign-out still needs it to
+        # find the session's ID token, so the provider's session ends too (IAM-008).
         return response
 
     @app.exception_handler(NotAllowed)
