@@ -16,3 +16,6 @@ htmlcov/
 .vscode/
 *.swp
 .DS_Store
+
+# The throwaway test database of tools/test-db.sh
+.test-db.env

@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qapro"
+version = "0.1.0"
+description = "QAPro, the QA portal for TQPro"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "jinja2>=3.1",
+    "sqlalchemy[asyncio]>=2.0.40",
+    "alembic>=1.16",
+    "psycopg[binary]>=3.2.10",
+    "httpx>=0.28",
+    "pyjwt[crypto]>=2.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "pytest-asyncio>=1.2",
+    "playwright>=1.66",  # the browser check of each slice (QA-030)
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qapro = [
+    "web/templates/*.html",
+    "web/templates/**/*.html",
+    "web/static/**/*",
+    "db/migrations/*.ini",
+    "db/migrations/*.py",
+    "db/migrations/versions/*.py",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "ASYNC", "DTZ", "PT"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+mypy_path = "src"
+packages = ["qapro", "tests"]
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["alembic.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: needs a throwaway PostgreSQL database (QAPRO_TEST_DATABASE_URL)",
+]
+addopts = "-m 'not integration' --strict-markers"

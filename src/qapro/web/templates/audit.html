@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Audit{% endblock %}
+{% block content %}
+<nav class="tq-breadcrumb" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/members"><i class="bi bi-people" aria-hidden="true"></i> Members and audit</a></li><li class="breadcrumb-item active" aria-current="page">Audit</li></ol></nav>
+<div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>Audit</h4><span class="ms-2 qa-muted-small">The newest {{ limit }} changes</span></div>
+<form class="tq-filter-bar d-flex align-items-end gap-2 flex-wrap" method="get" action="/audit">
+  <div><label for="auditMember" class="form-label small mb-1">Member</label>
+    <select class="form-select form-select-sm qa-filter-select" id="auditMember" name="member">
+      <option value="">Every member</option>
+      {% for m in everyone %}<option value="{{ m.id }}"{% if m.id == chosen_member %} selected{% endif %}>{{ m.display_name }}</option>{% endfor %}
+    </select></div>
+  <div><label for="auditArea" class="form-label small mb-1">Area</label>
+    <select class="form-select form-select-sm qa-filter-select" id="auditArea" name="area">
+      <option value="">Every area</option>
+      {% for key, label in areas %}<option value="{{ key }}"{% if key == chosen_area %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="auditDay" class="form-label small mb-1">Day</label>
+    <input class="form-control form-control-sm" type="date" id="auditDay" name="day" value="{{ chosen_day }}"></div>
+  <button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Show</button>
+</form>
+<div class="content-card">
+  <div class="content-card-body p-0">
+    {% include "_audit_table.html" %}
+  </div>
+</div>
+{% endblock %}

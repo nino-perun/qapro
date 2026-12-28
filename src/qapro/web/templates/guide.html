@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-signpost-2 me-2" aria-hidden="true"></i>How it works</h4></div>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-check" aria-hidden="true"></i> For a tester</h5></div>
+      <div class="content-card-body">
+        <ol class="mb-0">
+          <li class="mb-2">Open <strong>My work</strong>. The dark card at the top names the one thing to do next. Press its button.</li>
+          <li class="mb-2">Before your first case of a run, fill in <strong>My test data</strong>: the accounts you test with on that environment. A case whose account has no value cannot start.</li>
+          <li class="mb-2">A test has four parts: <strong>Prepare</strong>, <strong>Steps</strong>, <strong>Clean up</strong> and <strong>Close</strong>. The blue line Now always says what to do on the screen.</li>
+          <li class="mb-2">In Prepare, tick each precondition when it holds, then press <strong>Start step 1</strong>.</li>
+          <li class="mb-2">For each step, do the action and compare with the expected result. Press <strong>P</strong> Passed, <strong>F</strong> Failed, <strong>B</strong> Blocked or <strong>N</strong> Not applicable. A failed or blocked step needs what you saw and at least one file. Paste a screenshot with Ctrl+V.</li>
+          <li class="mb-2">After a failed step, create a YouTrack ticket, add the fault to an open ticket, or decide later.</li>
+          <li class="mb-2">If you cannot do a step, such as a database query, press <strong>I cannot do this step</strong> and send it to a colleague who can.</li>
+          <li class="mb-0">In Clean up, undo what the case changed, then press <strong>Close the case</strong>. The next case waits on the dark card.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-gear" aria-hidden="true"></i> For a test lead</h5></div>
+      <div class="content-card-body"><p class="mb-0">Import the books, build a test run in four parts, start it, watch its page, and close it when its tickets are resolved. On <strong>Members and audit</strong> you can end the access of a tester.</p></div>
+    </div>
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-eye" aria-hidden="true"></i> For a viewer</h5></div>
+      <div class="content-card-body"><p class="mb-0">Read the library, the test runs and their results, and export a run as PDF or xlsx.</p></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-person-plus" aria-hidden="true"></i> A new member</h5></div>
+      <div class="content-card-body">
+        <p>The portal has no sign-up. To add a member, write to the administrator of the sign-in service and name the group to give:</p>
+        <ul class="mb-0">
+          {% for role, group in groups %}<li><code>{{ group }}</code> for {{ "an" if role[0] in "aeiou" else "a" }} {{ role }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-shield-lock" aria-hidden="true"></i> Files</h5></div>
+      <div class="content-card-body"><p class="mb-0">Files must show no password, no token and no customer data. You confirm this once in each test, before the first file.</p></div>
+    </div>
+    <div class="content-card">
+      <div class="content-card-header"><h5 class="content-card-title"><i class="bi bi-clock" aria-hidden="true"></i> Your session</h5></div>
+      <div class="content-card-body"><p class="mb-0">You are signed out after 20 minutes without use, and after 8 hours in any case. Times on every page are in UTC.</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
